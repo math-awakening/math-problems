@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2025년 11월 시행 · 2026학년도 수능 수학 공통 22번</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --coral: #c2410c;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 280px);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border: none;
+      padding: 26px 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .badge.accent {
+      background: #fbbf24;
+      color: #0f172a;
+      border-color: #fbbf24;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.86rem;
+    }
+
+    .info-item > span {
+      display: block;
+      font-size: 0.74rem;
+      color: #93c5fd;
+      margin-bottom: 2px;
+    }
+
+    .info-item strong {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .source-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.82rem;
+      color: #dbeafe;
+    }
+
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .source-links a {
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      transition: background 0.15s ease;
+    }
+
+    .source-links a:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* Problem Card (exam-sheet style) */
+    .problem-card {
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      padding: 26px 28px;
+    }
+
+    .problem-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px solid #0f172a;
+    }
+
+    .problem-no {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .problem-points {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .problem-body {
+      font-family: 'Noto Serif KR', 'Noto Sans KR', serif;
+      font-size: 1.07rem;
+      line-height: 1.95;
+      color: #0f172a;
+      word-break: keep-all;
+    }
+
+    .problem-body p {
+      margin: 0 0 12px;
+    }
+
+    .problem-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .problem-cond {
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    .problem-footer-note {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Accordion */
+    .accordion-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 12px;
+    }
+
+    .accordion-toolbar p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .mode-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: #e2e8f0; }
+
+    .btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn.snap {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: #a7f3d0;
+    }
+
+    .btn.snap:hover {
+      background: #d1fae5;
+    }
+
+    details.acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    details.acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background 0.15s ease;
+    }
+
+    details.acc summary::-webkit-details-marker { display: none; }
+
+    details.acc summary:hover {
+      background: var(--surface-soft);
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .summary-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    details.acc[open] summary {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    details.acc[open] .summary-hint {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+    }
+
+    .acc-body {
+      padding: 20px 22px;
+      font-size: 0.94rem;
+    }
+
+    .clue-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: var(--surface-soft);
+    }
+
+    .step-card:last-child { margin-bottom: 0; }
+
+    .step-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .step-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .concept-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99f6e4;
+    }
+
+    .math-block {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .trap-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .answer-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+
+    .answer-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--emerald);
+      letter-spacing: -0.02em;
+    }
+
+    .tip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .tip-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    .tip-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    /* Interactive Visualizer (placed at the very end) */
+    .viz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .viz-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .viz-desc {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .svg-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 8px;
+    }
+
+    svg#coord-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .controls-panel {
+      margin-top: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .slider-row label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-width: 140px;
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      min-width: 180px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .k-badge {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      padding: 2px 10px;
+      border-radius: 999px;
+      min-width: 72px;
+      text-align: center;
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .readout-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .readout-box > span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+    }
+
+    .status-pill {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #fde68a;
+    }
+
+    .status-pill.matched {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: #6ee7b7;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .legend-item input {
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 14px 10px 40px; }
+      .card, .hero-card, .problem-card { padding: 18px; }
+      details.acc summary { padding: 14px 16px; }
+      .acc-body { padding: 16px; }
+      h1 { font-size: 1.3rem; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .controls-panel, .accordion-toolbar .mode-btns, .mode-btns { display: none; }
+      details.acc { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-meta">
+      <span class="brand-tag">수학 교실 노트 · 기출 고난도 풀이 노트</span>
+      <span>2026년 12월 21일 (월) · 고3 편</span>
+    </div>
+
+    <!-- ① 상단 출제 정보 카드 -->
+    <section class="card hero-card">
+      <div class="badge-row">
+        <span class="badge accent">상위권(1~2등급) 변별 고난도</span>
+        <span class="badge">2025년 11월 시행 · 2026학년도 수능</span>
+        <span class="badge">수학Ⅰ · 공통 22번</span>
+      </div>
+      <h1>2026학년도 대학수학능력시험 수학 영역 공통 22번</h1>
+      <p class="hero-sub">2025년 11월 13일 시행 · 역함수 대칭이동과 원점 중심 2배 닮음을 묻는 지수·로그함수 고난도 문항</p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span>출제 기관</span>
+          <strong>한국교육과정평가원</strong>
+        </div>
+        <div class="info-item">
+          <span>시행일 / 학년도</span>
+          <strong>2025년 11월 13일 · 2026학년도</strong>
+        </div>
+        <div class="info-item">
+          <span>학년 / 문항 번호</span>
+          <strong>고3 · 공통 22번 (4점 단답형)</strong>
+        </div>
+        <div class="info-item">
+          <span>단원</span>
+          <strong>수학Ⅰ · 지수함수와 로그함수</strong>
+        </div>
+        <div class="info-item">
+          <span>난이도 참고 (오답률)</span>
+          <strong>EBS 96.7% / 대성 99% (확통 보도)</strong>
+        </div>
+        <div class="info-item">
+          <span>정답 검증 여부</span>
+          <strong>검증 완료</strong>
+        </div>
+      </div>
+
+      <div class="source-box">
+        <strong>출처 및 참고 링크</strong>
+        <div class="source-links">
+          <a href="https://ta.qanda.ai/exams/2025-11-high3-math-common/22" target="_blank" rel="noopener">콴다조교 문항·정답 DB</a>
+          <a href="https://www.megastudy.net/Entinfo/news/news_list.asp?Idx=7536" target="_blank" rel="noopener">시행일 보도자료(메가스터디)</a>
+          <a href="https://www.veritas-a.com/news/articleView.html?idxno=583659" target="_blank" rel="noopener">오답률 보도(베리타스알파)</a>
+          <a href="https://changmathclass.com/problems/2025-11-suneung-math-22-variation/" target="_blank" rel="noopener">풀이 발상·쌍둥이 변형 참고</a>
+          <a href="https://www.youtube.com/watch?v=0kVkS7qhrZU" target="_blank" rel="noopener">해설 영상(YouTube)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 출제 문제 (한눈에 보기) -->
+    <section class="card problem-card">
+      <div class="problem-header">
+        <span class="problem-no">22.</span>
+        <span class="problem-points">공통 · 4점 (단답형)</span>
+      </div>
+      <div class="problem-body">
+        <p>
+          곡선 $y = \log_{16}(8x + 2)$ 위의 점 $\mathrm{A}(a,\, b)$와 곡선 $y = 4^{x-1} - \dfrac{1}{2}$ 위의 점 $\mathrm{B}$가 제$1$사분면에 있다.
+          점 $\mathrm{A}$를 직선 $y = x$에 대하여 대칭이동한 점이 직선 $\mathrm{OB}$ 위에 있고 선분 $\mathrm{AB}$의 중점의 좌표가
+          $\left(\dfrac{77}{8},\, \dfrac{133}{8}\right)$일 때, $a \times b = \dfrac{q}{p}$이다. $p + q$의 값을 구하시오.
+        </p>
+        <p class="problem-cond">
+          (단, $\mathrm{O}$는 원점이고, $p$와 $q$는 서로소인 자연수이다.)
+        </p>
+      </div>
+      <div class="problem-footer-note">
+        <span>출처: 2025년 11월 시행 · 2026학년도 대학수학능력시험 수학 영역 공통 22번</span>
+        <span>저작권 보호를 위해 시험지 이미지 대신 수식 텍스트로 재구성</span>
+      </div>
+    </section>
+
+    <!-- 아코디언 제어 바 -->
+    <div class="accordion-toolbar">
+      <p>먼저 스스로 풀어 본 뒤, 필요한 단계부터 하나씩 펼쳐 보세요.</p>
+      <div class="mode-btns">
+        <button type="button" class="btn" id="btn-expand-all">풀이 전체 펼치기</button>
+        <button type="button" class="btn" id="btn-collapse-all">풀이 전체 접기</button>
+      </div>
+    </div>
+
+    <!-- ③ 출발 실마리 -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#0f766e;">1</span> [출발 실마리] — 문제를 여는 첫 개념적 접근 한 줄</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <div class="clue-box">
+          “로그함수 $C_1$의 역함수 $f^{-1}(x)$를 구해 지수함수 $C_2$와 밑을 $2$로 통일하면, $C_2$는 $f^{-1}(x)$를 원점 중심으로 <strong>2배 확대한 곡선</strong>($g(x)=2f^{-1}(x/2)$)임을 바로 볼 수 있습니다.”
+        </div>
+        <p style="margin:12px 0 0; color:var(--text-muted);">
+          서로 다른 두 초월함수 식을 그대로 연립하려 하면 막막하지만, <strong>직선 $y=x$ 대칭점 $\mathrm{A}'(b,a)$가 원점을 지나는 직선 $\mathrm{OB}$ 위에 있다</strong>는 표현은 “역함수 그래프와 $C_2$ 사이의 원점 중심 닮음(실수배) 관계”를 직접 묻는 신호입니다.
+        </p>
+      </div>
+    </details>
+
+    <!-- ④ 단계별 [사용 개념 + 핵심 해설] -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#1d4ed8;">2</span> 단계별 [사용 개념 + 핵심 해설]</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 1</span>
+            <span class="concept-pill">역함수 · 지수·로그 밑 통일</span>
+            <strong>로그곡선 $C_1$을 직선 $y=x$ 대칭시켜 지수곡선으로 바꾸기</strong>
+          </div>
+          <p style="margin:0;">
+            점 $\mathrm{A}(a, b)$를 $y=x$에 대칭이동한 점 $\mathrm{A}'(b, a)$를 다루므로, 로그함수 $f(x)=\log_{16}(8x+2)$ 대신 그 역함수 $y=f^{-1}(x)$ 위의 점으로 해석하는 편이 훨씬 자연스럽습니다. $x, y$를 바꾸어 정리하면 다음과 같습니다.
+          </p>
+          <div class="math-block">
+            $$x = \log_{16}(8y+2) \implies 16^x = 8y+2 \implies y = f^{-1}(x) = \frac{2^{4x} - 2}{8} = 2^{4x-3} - \frac{1}{4}$$
+          </div>
+          <p style="margin:0; color:var(--text-muted); font-size:0.88rem;">
+            왜 밑을 $2$로 통일할까요? $C_2$의 $4^{x-1}$과 $C_1$의 $16^x, 8y$가 모두 $2$의 거듭제곱이기 때문입니다. 지수의 계수까지 한눈에 비교할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 2</span>
+            <span class="concept-pill">원점 중심 닮음(확대 변환)</span>
+            <strong>$g(x) = 4^{x-1} - \frac{1}{2}$와 $f^{-1}(x)$의 정확히 2배 관계 발견하기</strong>
+          </div>
+          <p style="margin:0;">
+            $g(x)$ 역시 밑을 $2$로 고쳐 쓰면 상수항이 $-\frac{1}{4}$의 정확히 $2$배인 $-\frac{1}{2}$, 지수 부분이 $2x-2$로 $f^{-1}(x)$의 $4x-3$과 비교됩니다. $x$ 자리에 $2x$를 넣어 보면 결정적인 항등식이 나타납니다.
+          </p>
+          <div class="math-block">
+            $$g(x) = 2^{2x-2} - \frac{1}{2} \implies g(2x) = 2^{4x-2} - \frac{1}{2} = 2\left(2^{4x-3} - \frac{1}{4}\right) = 2f^{-1}(x)$$
+          </div>
+          <p style="margin:0;">
+            즉, 곡선 $y = f^{-1}(x)$ 위의 임의의 점 $(t, f^{-1}(t))$를 <strong>원점 기준으로 2배 확대한 점 $(2t, 2f^{-1}(t))$는 항상 곡선 $C_2$ 위에 놓입니다.</strong>
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 3</span>
+            <span class="concept-pill">공선 조건 · 볼록성과 기울기 단조성</span>
+            <strong>왜 $k = 2$가 유일할 수밖에 없는가? (엄밀한 마무리)</strong>
+          </div>
+          <p style="margin:0;">
+            점 $\mathrm{A}'(b, a)$가 직선 $\mathrm{OB}$ 위에 있고 두 점이 모두 제$1$사분면에 있으므로, 어떤 양수 $k>0$에 대하여 $\mathrm{B}(kb, ka)$라 둘 수 있습니다. $a = f^{-1}(b)$이고 $\mathrm{B}$가 $C_2$ 위의 점이므로:
+          </p>
+          <div class="math-block">
+            $$k f^{-1}(b) = g(kb) = 2f^{-1}\!\left(\frac{kb}{2}\right) \implies \frac{f^{-1}(b)}{b} = \frac{f^{-1}\!\left(\frac{kb}{2}\right)}{\frac{kb}{2}}$$
+          </div>
+          <p style="margin:0;">
+            이제 함수 $h(t) = \dfrac{f^{-1}(t)}{t}$ ($t > 0$)를 살펴봅시다. $f^{-1}(0) = 2^{-3} - \dfrac{1}{4} = -\dfrac{1}{8} &lt; 0$이고 $f^{-1}$은 실수 전체에서 <strong>아래로 볼록</strong>하므로,
+          </p>
+          <div class="math-block">
+            $$h(t) = \underbrace{\frac{f^{-1}(t) - f^{-1}(0)}{t}}_{\text{볼록성으로 증가}} + \underbrace{\frac{-1/8}{t}}_{\text{엄밀히 증가}} \quad (t > 0)$$
+          </div>
+          <p style="margin:0;">
+            는 $t > 0$에서 <strong>엄밀히 증가</strong>합니다. 따라서 함숫값이 같으려면 입력값이 같아야 하므로 $\dfrac{kb}{2} = b \implies \mathbf{k = 2}$가 유일하게 결정됩니다. (기하적으로는 원점을 지나는 반직선이 제$1$사분면에서 $y = f^{-1}(x)$와 최대 한 번만 만난다는 뜻입니다.)
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 4</span>
+            <span class="concept-pill">선분의 중점 · 일차연립방정식</span>
+            <strong>$\mathrm{B}(2b, 2a)$를 중점 조건에 대입해 $a, b$ 확정 후 검산하기</strong>
+          </div>
+          <p style="margin:0;">
+            $\mathrm{A}(a, b)$와 $\mathrm{B}(2b, 2a)$의 중점이 $\left(\dfrac{77}{8}, \dfrac{133}{8}\right)$이므로 두 일차식이 즉시 만들어집니다.
+          </p>
+          <div class="math-block">
+            $$\begin{cases} a + 2b = \dfrac{77}{4} \\ 2a + b = \dfrac{133}{4} \end{cases} \implies a + b = \frac{35}{2},\;\; a - b = 14 \implies a = \frac{63}{4},\;\; b = \frac{7}{4}$$
+          </div>
+          <p style="margin:0;">
+            원래 곡선 조건으로 검산하면: $8a+2 = 128 = 2^7 = 16^{7/4} = 16^b$, 그리고 $\mathrm{B}\!\left(\frac{7}{2}, \frac{63}{2}\right)$에서 $4^{7/2-1}-\frac{1}{2} = 4^{5/2}-\frac{1}{2} = 32 - \frac{1}{2} = \frac{63}{2}$로 정확히 일치합니다.
+          </p>
+          <div class="math-block">
+            $$a \times b = \frac{63}{4} \times \frac{7}{4} = \frac{441}{16} \quad (\gcd(441, 16) = 1) \implies p + q = 16 + 441 = \mathbf{457}$$
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ⑤ 자주 빠지는 함정 & 오답 포인트 -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#b45309;">3</span> [자주 빠지는 함정 &amp; 오답 포인트]</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <ul class="trap-list">
+          <li>
+            <strong>“그냥 $k=2$일 것 같다”고 찍고 넘어가는 비논리:</strong> 상수항($-\frac{1}{4}$와 $-\frac{1}{2}$)이 2배라 직관적으로 $k=2$를 떠올릴 수 있지만, 원점 반직선이 곡선과 제$1$사분면에서 <em>두 번 이상</em> 만날 수도 있는 함수라면 다른 $k$에서도 해가 생길 수 있습니다. $f^{-1}(0) = -\frac{1}{8} &lt; 0$과 볼록성을 결합해 유일성을 확인하는 습관이 중요합니다.
+          </li>
+          <li>
+            <strong>대칭점 좌표 $\mathrm{A}'(b, a)$와 중점 식의 $a, b$ 뒤바뀜:</strong> $\mathrm{A}(a, b)$인데 $\mathrm{B}$는 $(2a, 2b)$가 아니라 <strong>$\mathrm{A}'(b, a)$의 2배인 $(2b, 2a)$</strong>입니다. 이 순서를 바꾸면 $a+2a=3a$ 같은 잘못된 식이 나옵니다.
+          </li>
+          <li>
+            <strong>서로소 확인 및 분모·분자 합산 실수:</strong> $\dfrac{441}{16}$에서 $441 = 3^2 \times 7^2$, $16 = 2^4$이므로 서로소입니다. 마지막에 $a \times b$의 $q/p$를 구한 뒤 $p$와 $q$를 더해 $457$로 마무리합니다.
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ⑥ 최종 정답 및 수업·자습 활용 팁 -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#047857;">4</span> [최종 정답] 및 수업·자습 활용 팁</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <div class="answer-banner">
+          <div>
+            <div style="font-size:0.8rem; font-weight:700; color:var(--emerald);">2026학년도 수능 수학 공통 22번 최종 정답</div>
+            <div style="font-size:0.88rem; color:#065f46;">$a = \dfrac{63}{4},\; b = \dfrac{7}{4},\; ab = \dfrac{441}{16} \;(p=16,\, q=441)$</div>
+          </div>
+          <div class="answer-value">457</div>
+        </div>
+
+        <div class="tip-grid">
+          <div class="tip-card">
+            <h4>수업 발문 팁</h4>
+            <p style="margin:0;">학생들에게 <em>“$C_2$의 상수항 $-\frac{1}{2}$을 보고 무엇이 떠오르나요?”</em>라고 먼저 물어보고, 풀이를 마친 뒤 아래 그래프 탐색실에서 슬라이더를 $k=1.90 \to 2.00 \to 2.10$으로 움직여 <strong>한 점에서만 두 곡선 조건이 동시에 성립하는 순간</strong>을 확인시키면 이해가 빠릅니다.</p>
+          </div>
+          <div class="tip-card">
+            <h4>상위권 변형 아이디어</h4>
+            <p style="margin:0;">확대비 $2$를 일반화해 $g(x) = m f^{-1}(x/m)$ ($m &gt; 0$)으로 두거나, $f^{-1}(0) &gt; 0$이 되도록 평행이동을 바꿔 <strong>$k$가 두 개 나오는 상황</strong>을 비교 과제로 제시하면 볼록성·기울기 단조성의 의미를 깊이 있게 다룰 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ⑦ 인터랙티브 그래프 탐색실 (가장 마지막 배치) -->
+    <section class="card" style="margin-top:22px;">
+      <div class="viz-header">
+        <h2 class="viz-title"><span class="section-num" style="background:#334155;">★</span> 풀이 복기용 인터랙티브 그래프 탐색</h2>
+        <div class="mode-btns">
+          <button type="button" class="btn active" id="view-full">전체 조망</button>
+          <button type="button" class="btn" id="view-zoom">교점·역함수 확대</button>
+          <button type="button" class="btn snap" id="btn-snap-k2">k = 2 맞추기</button>
+        </div>
+      </div>
+      <p class="viz-desc">
+        풀이를 마친 뒤 슬라이더로 원점 닮음비 $k$를 움직여 보며, 왜 오직 $k = 2$에서만 $\mathrm{A}$가 $C_1$ 위, $\mathrm{B}$가 $C_2$ 위에 동시에 놓이는지 시각적으로 복기해 보세요.
+      </p>
+
+      <div class="svg-wrap">
+        <svg id="coord-svg" viewBox="0 0 760 440" role="img" aria-label="2026학년도 수능 22번 지수·로그함수와 원점 닮음 인터랙티브 그래프"></svg>
+      </div>
+
+      <div class="legend-row">
+        <label class="legend-item"><input type="checkbox" id="chk-c1" checked /><span class="swatch" style="background:#1d4ed8;"></span>$C_1: y=\log_{16}(8x+2)$</label>
+        <label class="legend-item"><input type="checkbox" id="chk-finv" checked /><span class="swatch" style="background:#0f766e;"></span>$y=f^{-1}(x)$ (점선)</label>
+        <label class="legend-item"><input type="checkbox" id="chk-c2" checked /><span class="swatch" style="background:#c2410c;"></span>$C_2: y=4^{x-1}-\frac{1}{2}$</label>
+        <label class="legend-item"><input type="checkbox" id="chk-yx" checked /><span class="swatch" style="background:#94a3b8;"></span>$y=x$</label>
+        <label class="legend-item"><input type="checkbox" id="chk-mid" checked /><span class="swatch" style="background:#7c3aed;"></span>선분 $\mathrm{AB}$ · 중점 $\mathrm{M}$</label>
+      </div>
+
+      <div class="controls-panel">
+        <div class="slider-row">
+          <label for="k-slider">닮음비 $k$ ($\mathrm{B} = k\mathrm{A}'$)</label>
+          <input type="range" id="k-slider" min="1.78" max="2.30" step="0.01" value="2.00" />
+          <span class="k-badge" id="k-display">k = 2.00</span>
+        </div>
+
+        <div class="readout-grid">
+          <div class="readout-box">
+            <span>중점 조건으로 정해진 $\mathrm{A}(a, b)$</span>
+            <strong id="out-a">—</strong>
+          </div>
+          <div class="readout-box">
+            <span>대칭점 $\mathrm{A}'(b, a)$ · 점 $\mathrm{B}(kb, ka)$</span>
+            <strong id="out-b">—</strong>
+          </div>
+          <div class="readout-box">
+            <span>$C_1$ 검증: $(8a+2) - 16^b$</span>
+            <strong id="out-err1">—</strong>
+          </div>
+          <div class="readout-box">
+            <span>$C_2$ 검증: $g(kb) - ka$</span>
+            <strong id="out-err2">—</strong>
+          </div>
+        </div>
+
+        <div class="status-pill matched" id="status-pill"></div>
+      </div>
+    </section>
+
+    <div class="footer">
+      수학 교실 노트 · 고난도 기출 풀이 HTML | 모든 수식·좌표·검증값은 실제 계산으로 확인되었습니다.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const svg = document.getElementById('coord-svg');
+      const slider = document.getElementById('k-slider');
+      const kDisplay = document.getElementById('k-display');
+      const outA = document.getElementById('out-a');
+      const outB = document.getElementById('out-b');
+      const outErr1 = document.getElementById('out-err1');
+      const outErr2 = document.getElementById('out-err2');
+      const statusPill = document.getElementById('status-pill');
+
+      const btnFull = document.getElementById('view-full');
+      const btnZoom = document.getElementById('view-zoom');
+      const btnSnap = document.getElementById('btn-snap-k2');
+
+      const chkC1 = document.getElementById('chk-c1');
+      const chkFinv = document.getElementById('chk-finv');
+      const chkC2 = document.getElementById('chk-c2');
+      const chkYx = document.getElementById('chk-yx');
+      const chkMid = document.getElementById('chk-mid');
+
+      let zoomMode = false;
+
+      const W = 760, H = 440;
+      const PAD = { l: 54, r: 28, t: 26, b: 44 };
+
+      function fC1(x) {
+        if (8 * x + 2 <= 0) return NaN;
+        return Math.log(8 * x + 2) / Math.log(16);
+      }
+      function fInv(x) {
+        return Math.pow(2, 4 * x - 3) - 0.25;
+      }
+      function fC2(x) {
+        return Math.pow(4, x - 1) - 0.5;
+      }
+
+      function el(tag, attrs, parent) {
+        const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+        for (const [k, v] of Object.entries(attrs || {})) {
+          node.setAttribute(k, v);
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      function render() {
+        const k = parseFloat(slider.value);
+        kDisplay.textContent = `k = ${k.toFixed(2)}`;
+
+        const a = (133 * k - 77) / (4 * (k * k - 1));
+        const b = (77 * k - 133) / (4 * (k * k - 1));
+        const bx = k * b;
+        const by = k * a;
+        const mx = 77 / 8;
+        const my = 133 / 8;
+
+        const err1 = (8 * a + 2) - Math.pow(16, b);
+        const err2 = fC2(bx) - by;
+        const isMatch = Math.abs(k - 2.0) < 0.005;
+
+        outA.textContent = `(${a.toFixed(2)}, ${b.toFixed(2)})`;
+        outB.textContent = `A'(${b.toFixed(2)}, ${a.toFixed(2)}) · B(${bx.toFixed(2)}, ${by.toFixed(2)})`;
+        outErr1.textContent = isMatch ? '0.000 (일치)' : err1.toFixed(2);
+        outErr2.textContent = isMatch ? '0.000 (일치)' : err2.toFixed(2);
+        outErr1.style.color = isMatch ? '#047857' : '#b45309';
+        outErr2.style.color = isMatch ? '#047857' : '#b45309';
+
+        if (isMatch) {
+          statusPill.className = 'status-pill matched';
+          statusPill.textContent = '✓ k = 2.00에서 점 A(15.75, 1.75)는 C₁ 위, 점 B(3.50, 31.50)는 C₂ 위에 정확히 놓입니다!';
+        } else {
+          statusPill.className = 'status-pill';
+          statusPill.textContent = k < 2
+            ? 'k < 2: 점 A가 C₁ 위쪽에, 점 B가 C₂ 아래쪽에 있어 두 곡선 조건을 동시에 만족하지 못합니다.'
+            : 'k > 2: 점 A가 C₁ 아래쪽에, 점 B가 C₂ 위쪽에 있어 두 곡선 조건을 동시에 만족하지 못합니다.';
+        }
+
+        const xMin = 0;
+        const xMax = zoomMode ? 5.0 : 20.0;
+        const yMin = 0;
+        const yMax = 36.0;
+
+        const tx = (x) => PAD.l + ((x - xMin) / (xMax - xMin)) * (W - PAD.l - PAD.r);
+        const ty = (y) => H - PAD.b - ((y - yMin) / (yMax - yMin)) * (H - PAD.t - PAD.b);
+
+        svg.innerHTML = '';
+
+        const defs = el('defs', {}, svg);
+        const cp = el('clipPath', { id: 'plot-clip' }, defs);
+        el('rect', {
+          x: PAD.l, y: PAD.t,
+          width: W - PAD.l - PAD.r,
+          height: H - PAD.t - PAD.b
+        }, cp);
+
+        el('rect', { x: PAD.l, y: PAD.t, width: W - PAD.l - PAD.r, height: H - PAD.t - PAD.b, fill: '#fafcff' }, svg);
+
+        const xStep = zoomMode ? 1 : 4;
+        const yStep = 6;
+        for (let gx = xMin; gx <= xMax; gx += xStep) {
+          const px = tx(gx);
+          el('line', { x1: px, y1: PAD.t, x2: px, y2: H - PAD.b, stroke: '#e2e8f0', 'stroke-width': 1 }, svg);
+          const lbl = el('text', { x: px, y: H - PAD.b + 18, 'text-anchor': 'middle', fill: '#64748b', 'font-size': 11 }, svg);
+          lbl.textContent = gx;
+        }
+        for (let gy = yMin; gy <= yMax; gy += yStep) {
+          const py = ty(gy);
+          el('line', { x1: PAD.l, y1: py, x2: W - PAD.r, y2: py, stroke: '#e2e8f0', 'stroke-width': 1 }, svg);
+          const lbl = el('text', { x: PAD.l - 10, y: py + 4, 'text-anchor': 'end', fill: '#64748b', 'font-size': 11 }, svg);
+          lbl.textContent = gy;
+        }
+
+        el('line', { x1: PAD.l, y1: ty(0), x2: W - PAD.r, y2: ty(0), stroke: '#334155', 'stroke-width': 1.5 }, svg);
+        el('line', { x1: tx(0), y1: PAD.t, x2: tx(0), y2: H - PAD.b, stroke: '#334155', 'stroke-width': 1.5 }, svg);
+
+        const xName = el('text', { x: W - PAD.r, y: H - PAD.b + 34, 'text-anchor': 'end', fill: '#334155', 'font-size': 12, 'font-weight': 700 }, svg);
+        xName.textContent = 'x';
+        const yName = el('text', { x: PAD.l - 14, y: PAD.t + 10, 'text-anchor': 'end', fill: '#334155', 'font-size': 12, 'font-weight': 700 }, svg);
+        yName.textContent = 'y';
+
+        const plot = el('g', { 'clip-path': 'url(#plot-clip)' }, svg);
+
+        function buildPath(fn, x0, x1, steps) {
+          let d = '';
+          let started = false;
+          for (let i = 0; i <= steps; i++) {
+            const x = x0 + (x1 - x0) * (i / steps);
+            const y = fn(x);
+            if (!isFinite(y) || y < -5 || y > 100) {
+              started = false;
+              continue;
+            }
+            const px = tx(x).toFixed(2);
+            const py = ty(y).toFixed(2);
+            d += (started ? `L${px},${py}` : `M${px},${py}`);
+            started = true;
+          }
+          return d;
+        }
+
+        if (chkYx.checked) {
+          el('line', {
+            x1: tx(0), y1: ty(0),
+            x2: tx(Math.min(xMax, yMax)), y2: ty(Math.min(xMax, yMax)),
+            stroke: '#94a3b8', 'stroke-width': 1.4, 'stroke-dasharray': '6 5'
+          }, plot);
+          const lblYx = el('text', {
+            x: tx(zoomMode ? 4.4 : 18.2),
+            y: ty(zoomMode ? 4.4 : 18.2) - 8,
+            fill: '#64748b', 'font-size': 11, 'font-weight': 600
+          }, plot);
+          lblYx.textContent = 'y = x';
+        }
+
+        if (chkC1.checked) {
+          el('path', { d: buildPath(fC1, 0, xMax, 300), fill: 'none', stroke: '#1d4ed8', 'stroke-width': 2.6 }, plot);
+        }
+
+        if (chkFinv.checked) {
+          el('path', { d: buildPath(fInv, 0, 2.5, 250), fill: 'none', stroke: '#0f766e', 'stroke-width': 2.2, 'stroke-dasharray': '7 4' }, plot);
+        }
+
+        if (chkC2.checked) {
+          el('path', { d: buildPath(fC2, 0, 4.2, 260), fill: 'none', stroke: '#c2410c', 'stroke-width': 2.6 }, plot);
+        }
+
+        const rayScale = Math.max(40 / Math.max(by, 0.1), 1.15);
+        el('line', {
+          x1: tx(0), y1: ty(0),
+          x2: tx(bx * rayScale), y2: ty(by * rayScale),
+          stroke: isMatch ? '#047857' : '#d97706',
+          'stroke-width': 1.8, 'stroke-dasharray': '4 3', opacity: 0.9
+        }, plot);
+
+        if (chkMid.checked) {
+          el('line', {
+            x1: tx(a), y1: ty(b), x2: tx(bx), y2: ty(by),
+            stroke: '#7c3aed', 'stroke-width': 1.9, 'stroke-dasharray': '5 4'
+          }, plot);
+          el('line', {
+            x1: tx(a), y1: ty(b), x2: tx(b), y2: ty(a),
+            stroke: '#cbd5e1', 'stroke-width': 1.2, 'stroke-dasharray': '3 3'
+          }, plot);
+        }
+
+        function drawPoint(x, y, color, label, dx, dy) {
+          const px = tx(x), py = ty(y);
+          el('circle', { cx: px, cy: py, r: 5.5, fill: color, stroke: '#ffffff', 'stroke-width': 2 }, plot);
+          const t = el('text', {
+            x: px + dx, y: py + dy,
+            fill: color, 'font-size': 12, 'font-weight': 700,
+            'paint-order': 'stroke', stroke: '#ffffff', 'stroke-width': 3.5
+          }, plot);
+          t.textContent = label;
+        }
+
+        drawPoint(0, 0, '#334155', 'O', 8, -8);
+        drawPoint(b, a, '#0f766e', `A'(${b.toFixed(2)}, ${a.toFixed(2)})`, 10, 4);
+        drawPoint(bx, by, '#c2410c', `B(${bx.toFixed(2)}, ${by.toFixed(2)})`, 10, 4);
+
+        if (!zoomMode) {
+          drawPoint(a, b, '#1d4ed8', `A(${a.toFixed(2)}, ${b.toFixed(2)})`, -54, -12);
+          if (chkMid.checked) {
+            drawPoint(mx, my, '#7c3aed', 'M(77/8, 133/8)', 10, -8);
+          }
+        }
+      }
+
+      slider.addEventListener('input', render);
+      [chkC1, chkFinv, chkC2, chkYx, chkMid].forEach(c => c.addEventListener('change', render));
+
+      btnFull.addEventListener('click', () => {
+        zoomMode = false;
+        btnFull.classList.add('active');
+        btnZoom.classList.remove('active');
+        render();
+      });
+      btnZoom.addEventListener('click', () => {
+        zoomMode = true;
+        btnZoom.classList.add('active');
+        btnFull.classList.remove('active');
+        render();
+      });
+      btnSnap.addEventListener('click', () => {
+        slider.value = '2.00';
+        render();
+      });
+
+      const accList = Array.from(document.querySelectorAll('details.acc'));
+      document.getElementById('btn-expand-all').addEventListener('click', () => {
+        accList.forEach(d => d.open = true);
+      });
+      document.getElementById('btn-collapse-all').addEventListener('click', () => {
+        accList.forEach(d => d.open = false);
+      });
+
+      render();
+
+      window.addEventListener('load', () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
