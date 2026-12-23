@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2025년 11월 시행 · 2026학년도 수능 수학 공통 21번</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 280px);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border: none;
+      padding: 26px 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .badge.accent {
+      background: #fbbf24;
+      color: #0f172a;
+      border-color: #fbbf24;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.86rem;
+    }
+
+    .info-item > span {
+      display: block;
+      font-size: 0.74rem;
+      color: #93c5fd;
+      margin-bottom: 2px;
+    }
+
+    .info-item strong {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .source-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.82rem;
+      color: #dbeafe;
+    }
+
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .source-links a {
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      transition: background 0.15s ease;
+    }
+
+    .source-links a:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Problem Card */
+    .problem-card {
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      padding: 26px 28px;
+    }
+
+    .problem-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px solid #0f172a;
+    }
+
+    .problem-no {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .problem-points {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .problem-body {
+      font-family: 'Noto Serif KR', 'Noto Sans KR', serif;
+      font-size: 1.04rem;
+      line-height: 1.9;
+      color: #0f172a;
+      word-break: keep-all;
+    }
+
+    .problem-body p { margin: 0 0 12px; }
+
+    .cond-box {
+      border: 1.4px solid #334155;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 14px 0 14px;
+      background: #fafcff;
+    }
+
+    .cond-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .cond-item:last-child { margin-bottom: 0; }
+
+    .cond-label {
+      font-weight: 700;
+      white-space: nowrap;
+      color: #0f172a;
+    }
+
+    .cond-text {
+      flex: 1;
+      overflow-x: auto;
+    }
+
+    .problem-footer-note {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Accordion */
+    .accordion-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 12px;
+    }
+
+    .accordion-toolbar p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .mode-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: #e2e8f0; }
+
+    .btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    details.acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    details.acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background 0.15s ease;
+    }
+
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc summary:hover { background: var(--surface-soft); }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .summary-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    details.acc[open] summary {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    details.acc[open] .summary-hint {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+    }
+
+    .acc-body {
+      padding: 20px 22px;
+      font-size: 0.94rem;
+    }
+
+    .clue-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: var(--surface-soft);
+    }
+
+    .step-card:last-child { margin-bottom: 0; }
+
+    .step-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .step-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .concept-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99f6e4;
+    }
+
+    .math-block {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .case-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .case-table th, .case-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .case-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .case-table tr:last-child td { border-bottom: none; }
+
+    .pill-ok {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #6ee7b7;
+    }
+
+    .pill-no {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid #fecaca;
+    }
+
+    .trap-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .answer-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+
+    .answer-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--emerald);
+      letter-spacing: -0.02em;
+    }
+
+    .tip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .tip-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    .tip-card h4 {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    /* Interactive Visualizer */
+    .viz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .viz-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .viz-desc {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .control-bar {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .slider-row label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      min-width: 130px;
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      min-width: 160px;
+      accent-color: var(--primary);
+    }
+
+    .alpha-val {
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 2px 10px;
+      font-variant-numeric: tabular-nums;
+      min-width: 82px;
+      text-align: center;
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+    }
+
+    .readout-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    .readout-box > span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .readout-box strong {
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .readout-box.ok strong { color: var(--emerald); }
+    .readout-box.warn strong { color: var(--red); }
+
+    .canvas-wrap {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 8px;
+    }
+
+    canvas#graph-canvas {
+      display: block;
+      width: 100%;
+      height: 360px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 4px;
+      border-radius: 99px;
+      display: inline-block;
+    }
+
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 14px 10px 40px; }
+      .card, .hero-card, .problem-card { padding: 18px; }
+      details.acc summary { padding: 14px 16px; }
+      .acc-body { padding: 16px; }
+      h1 { font-size: 1.3rem; }
+      canvas#graph-canvas { height: 290px; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .mode-btns, .control-bar { display: none; }
+      details.acc { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-meta">
+      <span class="brand-tag">수학 교실 노트 · 기출 고난도 풀이 노트</span>
+      <span>2026년 12월 23일 (수) · 고3 편</span>
+    </div>
+
+    <!-- ① 상단 출제 정보 카드 -->
+    <section class="card hero-card">
+      <div class="badge-row">
+        <span class="badge accent">상위권(1~2등급) 변별 고난도</span>
+        <span class="badge">2025년 11월 시행 · 2026학년도 수능</span>
+        <span class="badge">수학Ⅱ · 공통 21번</span>
+      </div>
+      <h1>2026학년도 대학수학능력시험 수학 영역 공통 21번</h1>
+      <p class="hero-sub">2025년 11월 13일 시행 · 연속 조건과 우극한 부호 함수로 삼차함수의 근·계수를 확정하는 극한 고난도 문항</p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span>출제 기관</span>
+          <strong>한국교육과정평가원</strong>
+        </div>
+        <div class="info-item">
+          <span>시행일 / 학년도</span>
+          <strong>2025년 11월 13일 · 2026학년도</strong>
+        </div>
+        <div class="info-item">
+          <span>학년 / 문항 번호</span>
+          <strong>고3 · 공통 21번 (4점 단답형)</strong>
+        </div>
+        <div class="info-item">
+          <span>단원</span>
+          <strong>수학Ⅱ · 함수의 극한과 연속</strong>
+        </div>
+        <div class="info-item">
+          <span>핵심 사고</span>
+          <strong>연속·인수정리 · 우극한 부호 분석</strong>
+        </div>
+        <div class="info-item">
+          <span>정답 검증 여부</span>
+          <strong>검증 완료</strong>
+        </div>
+      </div>
+
+      <div class="source-box">
+        <strong>출처 및 참고 링크</strong>
+        <div class="source-links">
+          <a href="https://blog.snacademy.co.kr/problems/concepts/calc-01-limit" target="_blank" rel="noopener">SN독학기숙학원 개념서·기출 수록</a>
+          <a href="https://ta.qanda.ai/exams/2025-11-high3-math-common/21" target="_blank" rel="noopener">콴다조교 문항·풀이 참고</a>
+          <a href="https://www.youtube.com/watch?v=5OoGVILpusY" target="_blank" rel="noopener">해설 강의 참고(YouTube)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 출제 문제 (한눈에 보기) -->
+    <section class="card problem-card">
+      <div class="problem-header">
+        <span class="problem-no">21.</span>
+        <span class="problem-points">공통 · 4점 (단답형)</span>
+      </div>
+      <div class="problem-body">
+        <p>
+          최고차항의 계수가 양수인 삼차함수 $f(x)$와 실수 $t$에 대하여 함수
+          $$g(x) = \begin{cases} -f(x) & (x < t) \\ f(x) & (x \ge t) \end{cases}$$
+          는 실수 전체의 집합에서 연속이고 다음 조건을 만족시킨다.
+        </p>
+        <div class="cond-box">
+          <div class="cond-item">
+            <span class="cond-label">(가)</span>
+            <div class="cond-text">
+              모든 실수 $a$에 대하여 $\displaystyle\lim_{x \to a+} \frac{g(x)}{x(x-2)}$의 값이 존재한다.
+            </div>
+          </div>
+          <div class="cond-item">
+            <span class="cond-label">(나)</span>
+            <div class="cond-text">
+              $\displaystyle\lim_{x \to m+} \frac{g(x)}{x(x-2)}$의 값이 음수가 되도록 하는 자연수 $m$의 집합은
+              $\left\{ g(-1),\; -\dfrac{7}{2}g(1) \right\}$이다.
+            </div>
+          </div>
+        </div>
+        <p style="margin-bottom:0;">
+          $g(-5)$의 값을 구하시오. $\left(\text{단, } g(-1) \neq -\dfrac{7}{2}g(1)\right)$
+        </p>
+      </div>
+      <div class="problem-footer-note">
+        <span>출처: 2025년 11월 시행 · 2026학년도 대학수학능력시험 수학 영역 공통 21번</span>
+        <span>저작권 보호를 위해 시험지 이미지 대신 수식 텍스트로 재구성</span>
+      </div>
+    </section>
+
+    <!-- 아코디언 제어 바 -->
+    <div class="accordion-toolbar">
+      <p>먼저 스스로 풀어 본 뒤, 필요한 단계부터 하나씩 펼쳐 보세요.</p>
+      <div class="mode-btns">
+        <button type="button" class="btn" id="btn-expand-all">풀이 전체 펼치기</button>
+        <button type="button" class="btn" id="btn-collapse-all">풀이 전체 접기</button>
+      </div>
+    </div>
+
+    <!-- ③ 출발 실마리 -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#0f766e;">1</span> [출발 실마리] — 문제를 여는 첫 개념적 접근 한 줄</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <div class="clue-box">
+          “<strong>연속 조건으로 $f(t)=0$, 조건 (가)로 $f(0)=f(2)=0$</strong>을 한 번에 뽑아내면, $f(x)$의 세 실근이 $\{0,\, 2,\, \alpha\}$로 완전히 고정되어 $g(x)$를 $x(x-2)$로 <strong>약분</strong>할 수 있습니다.”
+        </div>
+        <p style="margin:12px 0 0; color:var(--text-muted);">
+          복잡해 보이는 극한식 $\dfrac{g(x)}{x(x-2)}$은 분모 $x(x-2)$가 약분되는 순간, 경계 $x = t$에서만 부호가 뒤집히는 단순한 <strong>일차함수(직선) 두 조각</strong>으로 바뀝니다.
+        </p>
+      </div>
+    </details>
+
+    <!-- ④ 단계별 [사용 개념 + 핵심 해설] -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#1d4ed8;">2</span> 단계별 [사용 개념 + 핵심 해설]</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 1</span>
+            <span class="concept-pill">연속 · 극한 존재 · 인수정리</span>
+            <strong>$f(x) = k\,x(x-2)(x-\alpha)$와 $t \in \{0, 2, \alpha\}$ 도출</strong>
+          </div>
+          <p style="margin:0;">
+            ① $g(x)$가 $x = t$에서 연속이려면 $-f(t) = f(t) \implies f(t) = 0$이어야 합니다.<br />
+            ② 조건 (가)에서 $a = 0, 2$일 때 분모 $x(x-2) \to 0$인데 우극한이 존재하고 $g(x)$가 연속이므로 $g(0) = g(2) = 0 \implies f(0) = f(2) = 0$입니다.
+          </p>
+          <div class="math-block">
+            $$f(x) = k\,x(x-2)(x-\alpha)\;\;(k > 0,\;\alpha \in \mathbb{R}), \qquad t \in \{0,\, 2,\, \alpha\}$$
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 2</span>
+            <span class="concept-pill">0/0 꼴 약분 · 우극한</span>
+            <strong>우극한 부호 함수 $L(m)$을 일차식으로 단순화하기</strong>
+          </div>
+          <p style="margin:0;">
+            $x \neq 0, 2$에서 $x(x-2)$를 약분하고, $x \to m+$일 때 $x \ge t$이면 그대로, $x < t$이면 부호를 바꿉니다.
+          </p>
+          <div class="math-block">
+            $$L(m) = \lim_{x \to m+} \frac{g(x)}{x(x-2)} = \begin{cases} -k(m - \alpha) & (m < t) \\ k(m - \alpha) & (m \ge t) \end{cases}$$
+          </div>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-muted);">
+            우극한이므로 경계점 $m = t$에서는 오른쪽 구간($x \ge t$) 식인 $k(t-\alpha)$를 사용합니다.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 3</span>
+            <span class="concept-pill">경우 나누기 · 부호 판정</span>
+            <strong>$t \in \{0, 2, \alpha\}$ 각각에서 $L(m) < 0$인 자연수가 2개인 조건 확인</strong>
+          </div>
+          <table class="case-table">
+            <thead>
+              <tr>
+                <th>경우</th>
+                <th>$L(m) < 0$인 자연수 $m$</th>
+                <th>$\left\{g(-1),\; -\dfrac{7}{2}g(1)\right\}$ 부호 점검</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>$t = \alpha$</strong></td>
+                <td>$L(m) = k|m - \alpha| \ge 0$ (0개)</td>
+                <td><span class="pill-no">탈락 (음수 없음)</span></td>
+              </tr>
+              <tr>
+                <td><strong>$t = 0$</strong></td>
+                <td>$m \ge 1 \ge 0 \implies m < \alpha$<br />따라서 $\{1,\, 2\}$ ($2 < \alpha \le 3$)</td>
+                <td>$x=1 \ge 0$이므로 $g(1)=f(1)=k(\alpha-1)>0$<br /><span class="pill-no">탈락 ($-\frac{7}{2}g(1) < 0$)</span></td>
+              </tr>
+              <tr>
+                <td><strong>$t = 2$</strong></td>
+                <td>$m=1$에서 $L(1)=k(\alpha-1)>0$<br />$m \ge 2$에서 $m < \alpha$<br />따라서 <strong>$\{2,\, 3\}$ ($3 < \alpha \le 4$)</strong></td>
+                <td>$g(-1) = 3k(\alpha+1) > 0$<br />$-\frac{7}{2}g(1) = \frac{7}{2}k(\alpha-1) > 0$<br /><span class="pill-ok">유일하게 성립!</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 4</span>
+            <span class="concept-pill">연립방정식 · 범위 검증</span>
+            <strong>두 원소 $g(-1)$과 $-\dfrac{7}{2}g(1)$을 $\{2, 3\}$에 대응시켜 $\alpha, k$ 결정</strong>
+          </div>
+          <p style="margin:0;">
+            $t = 2$이고 $3 < \alpha \le 4$이므로 $x = -1 < 2$에서 $g(-1) = -f(-1) = 3k(\alpha+1)$, $x = 1 < 2$에서 $g(1) = -f(1) = -k(\alpha-1)$입니다.
+          </p>
+          <p style="margin:8px 0 4px;">
+            <strong>두 값의 비율</strong>을 비교하면:
+          </p>
+          <div class="math-block">
+            $$\frac{g(-1)}{-\frac{7}{2}g(1)} = \frac{6(\alpha + 1)}{7(\alpha - 1)}$$
+          </div>
+          <p style="margin:6px 0 0;">
+            • 만약 $g(-1) = 2,\; -\frac{7}{2}g(1) = 3$이면 $\dfrac{6(\alpha+1)}{7(\alpha-1)} = \dfrac{2}{3} \implies 18\alpha + 18 = 14\alpha - 14 \implies \alpha = -8$ ($3 < \alpha \le 4$ 모순!)<br />
+            • 따라서 <strong>$g(-1) = 3,\; -\frac{7}{2}g(1) = 2$</strong>뿐입니다!
+          </p>
+          <div class="math-block">
+            $$\frac{6(\alpha+1)}{7(\alpha-1)} = \frac{3}{2} \implies 12(\alpha+1) = 21(\alpha-1) \implies 9\alpha = 33 \implies \alpha = \frac{11}{3}$$
+          </div>
+          <p style="margin:0;">
+            $3 < \dfrac{11}{3} \le 4$ 범위를 완벽히 만족합니다! 대입해 $k$를 구하면:
+          </p>
+          <div class="math-block">
+            $$3k\!\left(\frac{11}{3} + 1\right) = 3 \implies 14k = 3 \implies k = \frac{3}{14}$$
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 5</span>
+            <span class="concept-pill">부호 확인 · 최종 대입</span>
+            <strong>$x = -5 < t(=2)$이므로 $g(-5) = -f(-5)$ 계산</strong>
+          </div>
+          <div class="math-block">
+            $$f(-5) = \frac{3}{14}(-5)(-7)\!\left(-5 - \frac{11}{3}\right) = \frac{15}{2}\!\left(-\frac{26}{3}\right) = -65$$
+            $$g(-5) = -f(-5) = \mathbf{65}$$
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ⑤ 자주 빠지는 함정 & 오답 포인트 -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#b45309;">3</span> [자주 빠지는 함정 &amp; 오답 포인트]</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <ul class="trap-list">
+          <li>
+            <strong>$t = \alpha$가 될 가능성만 생각하거나, $t = 0$에서 부호를 안 확인하는 실수:</strong> $f(t)=0$의 해는 $t = 0, 2, \alpha$ 세 가지입니다. $t = 0$일 때 $x = 1$이 오른쪽 구간에 있어 $-\frac{7}{2}g(1) < 0$이 되어 자연수가 될 수 없음을 반드시 확인해야 합니다.
+          </li>
+          <li>
+            <strong>$m$의 범위에서 등호 누락:</strong> $L(m) < 0$이 $m = 2, 3$에서만 성립하려면 $3 < \alpha \le 4$입니다. $\alpha = 4$여도 $L(4) = 0$이므로 음수는 아니지만, 엄밀한 부등식 범위를 적는 습관이 중요합니다.
+          </li>
+          <li>
+            <strong>마지막에 $f(-5) = -65$를 그대로 적는 부호 실수:</strong> 문제에서 묻는 것은 $f(-5)$가 아니라 <strong>$g(-5)$</strong>입니다. $-5 < t(=2)$이므로 반드시 부호를 뒤집어 <strong>$+65$</strong>로 답해야 합니다.
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ⑥ 최종 정답 및 수업·자습 활용 팁 -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#047857;">4</span> [최종 정답] 및 수업·자습 활용 팁</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <div class="answer-banner">
+          <div>
+            <div style="font-size:0.8rem; font-weight:700; color:var(--emerald);">2026학년도 수능 수학 공통 21번 최종 정답</div>
+            <div style="font-size:0.88rem; color:#065f46;">$t = 2,\;\; f(x) = \dfrac{3}{14}x(x-2)\!\left(x-\dfrac{11}{3}\right)$일 때 $g(-5)$</div>
+          </div>
+          <div class="answer-value">65</div>
+        </div>
+
+        <div class="tip-grid">
+          <div class="tip-card">
+            <h4>수업 발문 팁</h4>
+            <p style="margin:0;">학생들이 $\dfrac{g(x)}{x(x-2)}$의 <strong>우극한</strong>을 어려워하면, 아래 탐색실에서 <strong>‘$h(x)$ 부호 보기’</strong>로 전환해 $t = 2$에서 $x = 2$를 기준으로 직선이 꺾이는 모습을 보여 주세요. 자연수 $m=2, 3$만 $x$축 아래에 놓이는 그림이 단번에 이해됩니다.</p>
+          </div>
+          <div class="tip-card">
+            <h4>자습·연습 포인트</h4>
+            <p style="margin:0;">이 문항은 ‘다항함수 인수 확정 → 약분 후 부호 함수 단순화 → 원소 두 개 연립’으로 이어지는 전형적인 평가원 극한 추론 문항입니다. <strong>부등호($3 < \alpha \le 4$)와 함수 부호($g(-1)>0$, $g(1)<0$)</strong>를 체크하는 연습을 반복하세요.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ⑦ 인터랙티브 그래프 탐색실 (가장 마지막 배치) -->
+    <section class="card" style="margin-top:22px;">
+      <div class="viz-header">
+        <h2 class="viz-title"><span class="section-num" style="background:#334155;">★</span> 풀이 복기용 인터랙티브 그래프 탐색실</h2>
+        <div class="mode-btns">
+          <button type="button" class="btn active" id="mode-g">$g(x)$ 개형</button>
+          <button type="button" class="btn" id="mode-h">우극한 $h(x)=\dfrac{g(x)}{x(x-2)}$</button>
+          <button type="button" class="btn" id="btn-reset-ans">정답 조건 복원</button>
+        </div>
+      </div>
+      <p class="viz-desc">
+        경계점 $t \in \{0, 2, \alpha\}$와 세 번째 실근 $\alpha$를 조절하며 $g(x)$가 뒤집히는 지점과, 자연수 $m$에서 $L(m) < 0$이 되는 집합이 어떻게 바뀌는지 확인해 보세요.
+      </p>
+
+      <div class="control-bar">
+        <div class="slider-row">
+          <label>경계점 $t$ 선택:</label>
+          <div class="mode-btns" id="t-btns">
+            <button type="button" class="btn" data-t="0">$t = 0$</button>
+            <button type="button" class="btn active" data-t="2">$t = 2$ (정답)</button>
+            <button type="button" class="btn" data-t="alpha">$t = \alpha$</button>
+          </div>
+        </div>
+        <div class="slider-row">
+          <label for="alpha-slider">세 번째 실근 $\alpha$:</label>
+          <input type="range" id="alpha-slider" min="0.5" max="5.5" step="0.01" value="3.67" />
+          <span class="alpha-val" id="alpha-display">α = 11/3</span>
+        </div>
+        <div class="readout-grid">
+          <div class="readout-box" id="box-set">
+            <span>$L(m) < 0$인 자연수 집합</span>
+            <strong id="val-set">{2, 3}</strong>
+          </div>
+          <div class="readout-box" id="box-g1">
+            <span>$g(-1)$ (단, $k = 3/14$)</span>
+            <strong id="val-gm1">3.00</strong>
+          </div>
+          <div class="readout-box" id="box-g2">
+            <span>$-\dfrac{7}{2}g(1)$ (단, $k = 3/14$)</span>
+            <strong id="val-gm2">2.00</strong>
+          </div>
+          <div class="readout-box" id="box-g5">
+            <span>$g(-5)$ 값</span>
+            <strong id="val-g5">65.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="graph-canvas"></canvas>
+      </div>
+      <div class="legend" id="legend-bar">
+        <span class="legend-item"><span class="swatch" style="background:#1d4ed8;"></span>$g(x)$ (또는 $h(x)$) 실선</span>
+        <span class="legend-item"><span class="swatch" style="background:#94a3b8; border-top:2px dashed #94a3b8; height:0;"></span>원래 삼차함수 $f(x)$</span>
+        <span class="legend-item"><span class="swatch-dot" style="background:#b91c1c;"></span>$L(m) < 0$인 자연수</span>
+        <span class="legend-item"><span class="swatch-dot" style="background:#047857;"></span>$L(m) \ge 0$인 자연수</span>
+      </div>
+    </section>
+
+    <div class="footer">
+      수학 교실 노트 · 고난도 기출 풀이 HTML | 모든 방정식·근·정답($65$)은 전수 검증되었습니다.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const K_ANS = 3 / 14;
+      const ALPHA_ANS = 11 / 3;
+
+      let viewMode = 'g'; // 'g' or 'h'
+      let tChoice = '2';  // '0', '2', 'alpha'
+      let alpha = ALPHA_ANS;
+
+      const canvas = document.getElementById('graph-canvas');
+      const ctx = canvas.getContext('2d');
+      const slider = document.getElementById('alpha-slider');
+      const alphaDisplay = document.getElementById('alpha-display');
+      const valSet = document.getElementById('val-set');
+      const valGm1 = document.getElementById('val-gm1');
+      const valGm2 = document.getElementById('val-gm2');
+      const valG5 = document.getElementById('val-g5');
+      const boxSet = document.getElementById('box-set');
+      const boxG1 = document.getElementById('box-g1');
+      const boxG2 = document.getElementById('box-g2');
+
+      const btnModeG = document.getElementById('mode-g');
+      const btnModeH = document.getElementById('mode-h');
+      const btnReset = document.getElementById('btn-reset-ans');
+      const tBtns = Array.from(document.querySelectorAll('#t-btns button'));
+
+      function getT() {
+        if (tChoice === '0') return 0;
+        if (tChoice === '2') return 2;
+        return alpha;
+      }
+
+      function fVal(x) {
+        return K_ANS * x * (x - 2) * (x - alpha);
+      }
+
+      function gVal(x) {
+        const t = getT();
+        return x < t ? -fVal(x) : fVal(x);
+      }
+
+      function hRightVal(x) {
+        const t = getT();
+        return x < t ? -K_ANS * (x - alpha) : K_ANS * (x - alpha);
+      }
+
+      function hLeftVal(x) {
+        const t = getT();
+        return x <= t ? -K_ANS * (x - alpha) : K_ANS * (x - alpha);
+      }
+
+      function updateReadouts() {
+        const isAnsAlpha = Math.abs(alpha - ALPHA_ANS) < 0.015;
+        alphaDisplay.textContent = isAnsAlpha ? 'α = 11/3' : `α = ${alpha.toFixed(2)}`;
+
+        const negMs = [];
+        for (let m = 1; m <= 6; m++) {
+          if (hRightVal(m) < -1e-9) negMs.push(m);
+        }
+        valSet.textContent = negMs.length ? `{${negMs.join(', ')}}` : '∅ (없음)';
+
+        const gm1 = gVal(-1);
+        const gm2 = -3.5 * gVal(1);
+        const g5 = gVal(-5);
+
+        valGm1.textContent = gm1.toFixed(2);
+        valGm2.textContent = gm2.toFixed(2);
+        valG5.textContent = g5.toFixed(2);
+
+        const isSetOk = negMs.length === 2 && negMs[0] === 2 && negMs[1] === 3;
+        boxSet.className = 'readout-box ' + (isSetOk ? 'ok' : 'warn');
+        boxG1.className = 'readout-box ' + (Math.abs(gm1 - 3) < 0.03 ? 'ok' : '');
+        boxG2.className = 'readout-box ' + (Math.abs(gm2 - 2) < 0.03 ? 'ok' : '');
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(240, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w: rect.width, h: rect.height };
+      }
+
+      function draw() {
+        const { w, h } = resizeCanvas();
+        ctx.clearRect(0, 0, w, h);
+
+        const xMin = -1.8, xMax = 5.6;
+        const yMin = viewMode === 'g' ? -2.2 : -1.2;
+        const yMax = viewMode === 'g' ? 4.2 : 1.4;
+
+        const padL = 42, padR = 20, padT = 22, padB = 34;
+        const pw = w - padL - padR;
+        const ph = h - padT - padB;
+        const toX = x => padL + ((x - xMin) / (xMax - xMin)) * pw;
+        const toY = y => padT + ((yMax - y) / (yMax - yMin)) * ph;
+
+        // Grid
+        ctx.strokeStyle = '#eef2f7';
+        ctx.lineWidth = 1;
+        for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+          ctx.beginPath();
+          ctx.moveTo(toX(gx), padT);
+          ctx.lineTo(toX(gx), h - padB);
+          ctx.stroke();
+        }
+        const yStep = viewMode === 'g' ? 1 : 0.5;
+        for (let gy = Math.ceil(yMin / yStep) * yStep; gy <= yMax + 1e-6; gy += yStep) {
+          ctx.beginPath();
+          ctx.moveTo(padL, toY(gy));
+          ctx.lineTo(w - padR, toY(gy));
+          ctx.stroke();
+        }
+
+        // Axes
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(padL, toY(0));
+        ctx.lineTo(w - padR, toY(0));
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(toX(0), padT);
+        ctx.lineTo(toX(0), h - padB);
+        ctx.stroke();
+
+        // Axis ticks
+        ctx.fillStyle = '#64748b';
+        ctx.font = '11px Noto Sans KR, sans-serif';
+        ctx.textAlign = 'center';
+        for (let gx = Math.ceil(xMin); gx <= Math.floor(xMax); gx++) {
+          if (gx === 0) continue;
+          ctx.fillText(String(gx), toX(gx), toY(0) + 15);
+        }
+        ctx.textAlign = 'right';
+        for (let gy = Math.ceil(yMin / yStep) * yStep; gy <= yMax + 1e-6; gy += yStep) {
+          if (Math.abs(gy) < 1e-6) continue;
+          ctx.fillText(viewMode === 'g' ? String(Math.round(gy)) : gy.toFixed(1), padL - 6, toY(gy) + 4);
+        }
+
+        // Boundary x = t vertical line
+        const t = getT();
+        ctx.save();
+        ctx.strokeStyle = '#b45309';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(toX(t), padT);
+        ctx.lineTo(toX(t), h - padB);
+        ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = '#b45309';
+        ctx.font = '700 11px Noto Sans KR, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(`경계 x = t (${t.toFixed(2).replace(/\.00$/, '')})`, toX(t) + 6, padT + 14);
+
+        const N = 400;
+        if (viewMode === 'g') {
+          // Original f(x) dashed
+          ctx.save();
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([5, 5]);
+          ctx.beginPath();
+          for (let i = 0; i <= N; i++) {
+            const x = xMin + (i / N) * (xMax - xMin);
+            const px = toX(x), py = toY(fVal(x));
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          // g(x) solid
+          ctx.strokeStyle = '#1d4ed8';
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          for (let i = 0; i <= N; i++) {
+            const x = xMin + (i / N) * (xMax - xMin);
+            const px = toX(x), py = toY(gVal(x));
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          // Key point g(-1) and g(1)
+          [[-1, 'g(-1)'], [1, 'g(1)']].forEach(([xv, label]) => {
+            const yv = gVal(xv);
+            ctx.fillStyle = '#1d4ed8';
+            ctx.beginPath();
+            ctx.arc(toX(xv), toY(yv), 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '700 11px Noto Sans KR, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`${label}=${yv.toFixed(2)}`, toX(xv), toY(yv) - 10);
+          });
+        } else {
+          // Piecewise linear h(x) = g(x) / (x(x-2))
+          ctx.strokeStyle = '#1d4ed8';
+          ctx.lineWidth = 2.8;
+
+          // Left piece x < t
+          ctx.beginPath();
+          let started = false;
+          for (let i = 0; i <= 200; i++) {
+            const x = xMin + (i / 200) * Math.max(0, t - xMin);
+            if (x >= t) break;
+            const px = toX(x), py = toY(hLeftVal(x));
+            if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          // Right piece x >= t
+          ctx.beginPath();
+          started = false;
+          for (let i = 0; i <= 200; i++) {
+            const x = t + (i / 200) * Math.max(0, xMax - t);
+            const px = toX(x), py = toY(hRightVal(x));
+            if (!started) { ctx.moveTo(px, py); started = true; } else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+
+          // Natural number dots L(m) = lim_{x->m+} h(x)
+          for (let m = 1; m <= 5; m++) {
+            const lm = hRightVal(m);
+            const isNeg = lm < -1e-9;
+            ctx.fillStyle = isNeg ? '#b91c1c' : '#047857';
+            ctx.beginPath();
+            ctx.arc(toX(m), toY(lm), 5.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            ctx.fillStyle = isNeg ? '#b91c1c' : '#047857';
+            ctx.font = '700 10.5px Noto Sans KR, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(`L(${m})`, toX(m), toY(lm) + (isNeg ? 16 : -10));
+          }
+
+          // Open circle at left limit at x=t if jump exists
+          if (Math.abs(hLeftVal(t) - hRightVal(t)) > 0.02) {
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#1d4ed8';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(toX(t), toY(hLeftVal(t)), 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+      }
+
+      function renderAll() {
+        updateReadouts();
+        draw();
+      }
+
+      btnModeG.addEventListener('click', () => {
+        viewMode = 'g';
+        btnModeG.classList.add('active');
+        btnModeH.classList.remove('active');
+        renderAll();
+      });
+
+      btnModeH.addEventListener('click', () => {
+        viewMode = 'h';
+        btnModeH.classList.add('active');
+        btnModeG.classList.remove('active');
+        renderAll();
+      });
+
+      tBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          tChoice = btn.dataset.t;
+          renderAll();
+        });
+      });
+
+      slider.addEventListener('input', () => {
+        alpha = parseFloat(slider.value);
+        renderAll();
+      });
+
+      btnReset.addEventListener('click', () => {
+        tChoice = '2';
+        alpha = ALPHA_ANS;
+        slider.value = ALPHA_ANS.toFixed(2);
+        tBtns.forEach(b => b.classList.toggle('active', b.dataset.t === '2'));
+        renderAll();
+      });
+
+      const accList = Array.from(document.querySelectorAll('details.acc'));
+      document.getElementById('btn-expand-all').addEventListener('click', () => {
+        accList.forEach(d => d.open = true);
+      });
+      document.getElementById('btn-collapse-all').addEventListener('click', () => {
+        accList.forEach(d => d.open = false);
+      });
+
+      window.addEventListener('resize', draw);
+      renderAll();
+
+      window.addEventListener('load', () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
