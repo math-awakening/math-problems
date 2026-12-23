@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2024년 11월 시행 · 2025학년도 수능 수학 확률과 통계 30번</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 280px);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    .header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border: none;
+      padding: 26px 28px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .badge.accent {
+      background: #fbbf24;
+      color: #0f172a;
+      border-color: #fbbf24;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.86rem;
+    }
+
+    .info-item > span {
+      display: block;
+      font-size: 0.74rem;
+      color: #93c5fd;
+      margin-bottom: 2px;
+    }
+
+    .info-item strong { font-weight: 700; color: #ffffff; }
+
+    .source-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.82rem;
+      color: #dbeafe;
+    }
+
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .source-links a {
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      transition: background 0.15s ease;
+    }
+
+    .source-links a:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Problem Card */
+    .problem-card {
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      padding: 26px 28px;
+    }
+
+    .problem-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px solid #0f172a;
+    }
+
+    .problem-no {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .problem-points {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .problem-body {
+      font-family: 'Noto Serif KR', 'Noto Sans KR', serif;
+      font-size: 1.03rem;
+      line-height: 1.9;
+      color: #0f172a;
+      word-break: keep-all;
+    }
+
+    .problem-body p { margin: 0 0 12px; }
+
+    .cond-box {
+      border: 1.4px solid #334155;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 12px 0 14px;
+      background: #fafcff;
+    }
+
+    .init-coin-preview {
+      display: flex;
+      justify-content: center;
+      margin: 16px 0 4px;
+    }
+
+    .problem-footer-note {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Accordion */
+    .accordion-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 12px;
+    }
+
+    .accordion-toolbar p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+
+    .mode-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: #e2e8f0; }
+
+    .btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    details.acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    details.acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background 0.15s ease;
+    }
+
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc summary:hover { background: var(--surface-soft); }
+
+    .summary-left { display: flex; align-items: center; gap: 10px; }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .summary-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    details.acc[open] summary {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    details.acc[open] .summary-hint {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: #bfdbfe;
+    }
+
+    .acc-body { padding: 20px 22px; font-size: 0.94rem; }
+
+    .clue-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: var(--surface-soft);
+    }
+
+    .step-card:last-child { margin-bottom: 0; }
+
+    .step-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .step-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .concept-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99f6e4;
+    }
+
+    .math-block {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .case-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .case-table th, .case-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .case-table th { background: #f1f5f9; font-weight: 700; color: #334155; }
+    .case-table tr:last-child td { border-bottom: none; }
+
+    .pill-ok {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #6ee7b7;
+    }
+
+    .pill-no {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid #fecaca;
+    }
+
+    .trap-list {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .answer-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+
+    .answer-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--emerald);
+      letter-spacing: -0.02em;
+    }
+
+    .tip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .tip-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    .tip-card h4 { margin: 0 0 6px; font-size: 0.9rem; color: var(--primary); }
+
+    /* Interactive Coin & Dice Simulator */
+    .viz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .viz-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .viz-desc { margin: 0 0 12px; font-size: 0.86rem; color: var(--text-muted); }
+
+    .dice-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .die-group > span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .die-btns {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+
+    .die-btn {
+      cursor: pointer;
+      padding: 6px 0;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: #0f172a;
+      transition: all 0.12s ease;
+    }
+
+    .die-btn:hover { background: #e2e8f0; }
+
+    .die-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .die-btn.six.active {
+      background: #b45309;
+      border-color: #b45309;
+    }
+
+    .stage-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+    }
+
+    .stage-label {
+      min-width: 155px;
+      font-size: 0.86rem;
+    }
+
+    .stage-label strong { display: block; color: var(--text); }
+    .stage-label > span { font-size: 0.76rem; color: var(--text-muted); }
+
+    .coins-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .coin-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .coin-slot > span {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .coin {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      font-weight: 800;
+      border: 2.5px solid;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .coin.front {
+      background: linear-gradient(145deg, #fef3c7, #fcd34d);
+      border-color: #d97706;
+      color: #78350f;
+    }
+
+    .coin.back {
+      background: linear-gradient(145deg, #e2e8f0, #cbd5e1);
+      border-color: #475569;
+      color: #1e293b;
+    }
+
+    .coin.flipped {
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.28);
+    }
+
+    .status-pill {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .status-pill.ok {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #6ee7b7;
+    }
+
+    .status-pill.fail {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid #fecaca;
+    }
+
+    .all-cases-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .all-cases-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .case-chip {
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.12s ease;
+    }
+
+    .case-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .case-chip.g1 { border-color: #6ee7b7; background: #ecfdf5; color: #065f46; }
+    .case-chip.g2 { border-color: #fcd34d; background: #fffbeb; color: #92400e; }
+    .case-chip.selected { box-shadow: 0 0 0 2px var(--primary); }
+
+    .footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 24px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 14px 10px 40px; }
+      .card, .hero-card, .problem-card { padding: 18px; }
+      details.acc summary { padding: 14px 16px; }
+      .acc-body { padding: 16px; }
+      h1 { font-size: 1.3rem; }
+      .coin { width: 38px; height: 38px; font-size: 0.8rem; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .mode-btns, .dice-panel { display: none; }
+      details.acc { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-meta">
+      <span class="brand-tag">수학 교실 노트 · 기출 고난도 풀이 노트</span>
+      <span>2026년 12월 24일 (목) · 고3 편</span>
+    </div>
+
+    <!-- ① 상단 출제 정보 카드 -->
+    <section class="card hero-card">
+      <div class="badge-row">
+        <span class="badge accent">상위권(1~2등급) 변별 고난도</span>
+        <span class="badge">2024년 11월 시행 · 2025학년도 수능</span>
+        <span class="badge">확률과 통계 · 30번</span>
+      </div>
+      <h1>2025학년도 대학수학능력시험 수학 영역 [확률과 통계] 30번</h1>
+      <p class="hero-sub">2024년 11월 14일 시행 · ‘시행의 순서 무관(교환법칙)’과 ‘눈 6의 개수 분류’로 끝내는 동전 뒤집기 확률 문항</p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span>출제 기관</span>
+          <strong>한국교육과정평가원</strong>
+        </div>
+        <div class="info-item">
+          <span>시행일 / 학년도</span>
+          <strong>2024년 11월 14일 · 2025학년도</strong>
+        </div>
+        <div class="info-item">
+          <span>학년 / 문항 번호</span>
+          <strong>고3 · 확률과 통계 30번 (4점 단답형)</strong>
+        </div>
+        <div class="info-item">
+          <span>단원</span>
+          <strong>확률과 통계 · 확률의 뜻과 곱셈정리</strong>
+        </div>
+        <div class="info-item">
+          <span>핵심 사고</span>
+          <strong>교환법칙 · 홀짝성 · 경우 분류</strong>
+        </div>
+        <div class="info-item">
+          <span>정답 검증 여부</span>
+          <strong>검증 완료</strong>
+        </div>
+      </div>
+
+      <div class="source-box">
+        <strong>출처 및 참고 링크</strong>
+        <div class="source-links">
+          <a href="https://mathdojang.com/problems/c07b9b6e-0d44-4755-b561-42911b492549" target="_blank" rel="noopener">수학도장 문항 수록</a>
+          <a href="https://www.math-cat-world.com/wiki/suneung/2025/prob-30" target="_blank" rel="noopener">풀이 참고(Math Cat World)</a>
+          <a href="https://www.youtube.com/watch?v=jM14cxUg8tc" target="_blank" rel="noopener">해설 강의 참고(YouTube)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 출제 문제 (한눈에 보기) -->
+    <section class="card problem-card">
+      <div class="problem-header">
+        <span class="problem-no">30.</span>
+        <span class="problem-points">확률과 통계 · 4점 (단답형)</span>
+      </div>
+      <div class="problem-body">
+        <p>
+          탁자 위에 $5$개의 동전이 일렬로 놓여 있다. 이 $5$개의 동전 중 $1$번째 자리와 $2$번째 자리의 동전은 앞면이 보이도록 놓여 있고, 나머지 자리의 $3$개의 동전은 뒷면이 보이도록 놓여 있다.
+        </p>
+        <div class="init-coin-preview">
+          <svg width="360" height="82" viewBox="0 0 360 82" role="img" aria-label="초기 동전 상태: 앞, 앞, 뒤, 뒤, 뒤">
+            <text x="180" y="14" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">처음 상태 (1~2번 앞면, 3~5번 뒷면)</text>
+            <g transform="translate(36, 26)">
+              <circle cx="24" cy="22" r="20" fill="#fde68a" stroke="#d97706" stroke-width="2.5" />
+              <text x="24" y="27" text-anchor="middle" fill="#78350f" font-size="13" font-weight="800">앞</text>
+              <text x="24" y="54" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="600">1번</text>
+            </g>
+            <g transform="translate(96, 26)">
+              <circle cx="24" cy="22" r="20" fill="#fde68a" stroke="#d97706" stroke-width="2.5" />
+              <text x="24" y="27" text-anchor="middle" fill="#78350f" font-size="13" font-weight="800">앞</text>
+              <text x="24" y="54" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="600">2번</text>
+            </g>
+            <g transform="translate(156, 26)">
+              <circle cx="24" cy="22" r="20" fill="#e2e8f0" stroke="#475569" stroke-width="2.5" />
+              <text x="24" y="27" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="800">뒤</text>
+              <text x="24" y="54" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="600">3번</text>
+            </g>
+            <g transform="translate(216, 26)">
+              <circle cx="24" cy="22" r="20" fill="#e2e8f0" stroke="#475569" stroke-width="2.5" />
+              <text x="24" y="27" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="800">뒤</text>
+              <text x="24" y="54" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="600">4번</text>
+            </g>
+            <g transform="translate(276, 26)">
+              <circle cx="24" cy="22" r="20" fill="#e2e8f0" stroke="#475569" stroke-width="2.5" />
+              <text x="24" y="27" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="800">뒤</text>
+              <text x="24" y="54" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="600">5번</text>
+            </g>
+          </svg>
+        </div>
+        <p>이 $5$개의 동전과 한 개의 주사위를 사용하여 다음 시행을 한다.</p>
+        <div class="cond-box">
+          주사위를 한 번 던져 나온 눈의 수가 $k$일 때,<br />
+          • $k \le 5$이면 $k$번째 자리의 동전을 한 번 뒤집어 제자리에 놓고,<br />
+          • $k = 6$이면 모든 동전을 한 번씩 뒤집어 제자리에 놓는다.
+        </div>
+        <p style="margin-bottom:0;">
+          위의 시행을 $3$번 반복한 후 이 $5$개의 동전이 모두 앞면이 보이도록 놓여 있을 확률은 $\dfrac{q}{p}$이다. $p + q$의 값을 구하시오. (단, $p$와 $q$는 서로소인 자연수이다.)
+        </p>
+      </div>
+      <div class="problem-footer-note">
+        <span>출처: 2024년 11월 시행 · 2025학년도 대학수학능력시험 수학 영역 [확률과 통계] 30번</span>
+        <span>저작권 보호를 위해 시험지 이미지 대신 수식 텍스트와 직접 그린 도식으로 재구성</span>
+      </div>
+    </section>
+
+    <!-- 아코디언 제어 바 -->
+    <div class="accordion-toolbar">
+      <p>먼저 스스로 풀어 본 뒤, 필요한 단계부터 하나씩 펼쳐 보세요.</p>
+      <div class="mode-btns">
+        <button type="button" class="btn" id="btn-expand-all">풀이 전체 펼치기</button>
+        <button type="button" class="btn" id="btn-collapse-all">풀이 전체 접기</button>
+      </div>
+    </div>
+
+    <!-- ③ 출발 실마리 -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#0f766e;">1</span> [출발 실마리] — 문제를 여는 첫 개념적 접근 한 줄</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <div class="clue-box">
+          “동전을 뒤집는 순서는 최종 결과에 전혀 영향을 주지 않습니다! 따라서 <strong>주사위 눈 $6$이 몇 번 나왔는지($0, 1, 2, 3$번)</strong>만 먼저 정하면 나머지 눈의 조합이 곧바로 결정됩니다.”
+        </div>
+        <p style="margin:12px 0 0; color:var(--text-muted);">
+          각 동전의 앞·뒷면은 <strong>‘뒤집힌 횟수의 홀짝성’</strong>으로만 결정됩니다. 같은 동전을 두 번 뒤집으면 제자리로 돌아오고, 전체 뒤집기($6$) 역시 언제 실행하든 결과가 똑같기 때문입니다.
+        </p>
+      </div>
+    </details>
+
+    <!-- ④ 단계별 [사용 개념 + 핵심 해설] -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#1d4ed8;">2</span> 단계별 [사용 개념 + 핵심 해설]</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 1</span>
+            <span class="concept-pill">교환법칙 · 홀짝성</span>
+            <strong>목표 조건을 ‘각 자리의 뒤집힌 횟수의 홀짝’으로 번역하기</strong>
+          </div>
+          <p style="margin:0;">
+            처음 상태는 <strong>1·2번 앞면, 3·4·5번 뒷면</strong>입니다. $3$번의 시행 후 $5$개 모두 앞면이 되려면:
+          </p>
+          <div class="math-block">
+            $$1,\;2\text{번 동전은 } \mathbf{짝수\text{ 번}} \text{ 뒤집히고}, \qquad 3,\;4,\;5\text{번 동전은 } \mathbf{홀수\text{ 번}} \text{ 뒤집혀야 한다.}$$
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 2</span>
+            <span class="concept-pill">배반사건 분류 · 순열</span>
+            <strong>눈 $6$이 나온 횟수($0, 1, 2, 3$번)로 4가지 경우 나누기</strong>
+          </div>
+          <table class="case-table">
+            <thead>
+              <tr>
+                <th>$6$의 횟수</th>
+                <th>$6$만으로 본 상태</th>
+                <th>남은 시행($\le 5$)에 필요한 눈</th>
+                <th>순서 포함 경우의 수</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>$0$번</strong></td>
+                <td>앞 앞 뒤 뒤 뒤</td>
+                <td>$3, 4, 5$번을 각 $1$번씩<br />(총 $3$번 남음)</td>
+                <td><span class="pill-ok">$3! = 6$가지</span></td>
+              </tr>
+              <tr>
+                <td><strong>$1$번</strong></td>
+                <td>뒤 뒤 앞 앞 앞</td>
+                <td>$1, 2$번을 각 $1$번씩<br />(총 $2$번 남음)</td>
+                <td><span class="pill-ok">$\{1, 2, 6\}$ 배열: $3! = 6$가지</span></td>
+              </tr>
+              <tr>
+                <td><strong>$2$번</strong></td>
+                <td>앞 앞 뒤 뒤 뒤</td>
+                <td>$3, 4, 5$번 모두 뒤집어야 함<br />(남은 시행은 $1$번뿐)</td>
+                <td><span class="pill-no">$0$가지 (불가능)</span></td>
+              </tr>
+              <tr>
+                <td><strong>$3$번</strong></td>
+                <td>뒤 뒤 앞 앞 앞</td>
+                <td>$1, 2$번 뒤집어야 함<br />(남은 시행 $0$번)</td>
+                <td><span class="pill-no">$0$가지 (불가능)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 3</span>
+            <span class="concept-pill">수학적 확률 · 기약분수</span>
+            <strong>전체 경우의 수 $6^3 = 216$에 대한 확률 구하기</strong>
+          </div>
+          <p style="margin:0;">
+            조건을 만족하는 순서쌍 $(d_1, d_2, d_3)$의 총 개수는 $6 + 6 = 12$가지입니다.
+          </p>
+          <div class="math-block">
+            $$\frac{q}{p} = \frac{12}{6^3} = \frac{12}{216} = \frac{1}{18}$$
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 4</span>
+            <span class="concept-pill">서로소 확인 · 최종 합</span>
+            <strong>$p, q$의 서로소 여부 확인 후 $p + q$ 계산</strong>
+          </div>
+          <p style="margin:0;">
+            $q = 1,\; p = 18$은 서로소인 자연수이므로:
+          </p>
+          <div class="math-block">
+            $$p + q = 18 + 1 = \mathbf{19}$$
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ⑤ 자주 빠지는 함정 & 오답 포인트 -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#b45309;">3</span> [자주 빠지는 함정 &amp; 오답 포인트]</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <ul class="trap-list">
+          <li>
+            <strong>$6$이 나오는 순서만 세고 $1, 2$의 순서를 빠뜨리는 실수:</strong> $\{1, 2, 6\}$은 세 눈이 모두 다르므로 $3$가지가 아니라 <strong>$3! = 6$가지</strong>입니다.
+          </li>
+          <li>
+            <strong>분모에 $6^3$을 쓰고 경우의 수를 조합으로만 계산하는 실수:</strong> 각 시행의 주사위 눈은 서로 구별되는 시행이므로 순서쌍 전체 $6^3 = 216$개에 대응시켜야 하며, 분자도 순열로 세어야 합니다.
+          </li>
+          <li>
+            <strong>“$6$이 중간에 나오면 달라지지 않을까?”라는 오해:</strong> 뒤집기 연산은 XOR(mod 2 덧셈)과 같아서 순서를 바꿔도 결과가 100% 동일합니다. 아래 실험실에서 `(1, 2, 6)`과 `(6, 1, 2)`를 직접 비교해 보세요!
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ⑥ 최종 정답 및 수업·자습 활용 팁 -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#047857;">4</span> [최종 정답] 및 수업·자습 활용 팁</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <div class="answer-banner">
+          <div>
+            <div style="font-size:0.8rem; font-weight:700; color:var(--emerald);">2025학년도 수능 확률과 통계 30번 최종 정답</div>
+            <div style="font-size:0.88rem; color:#065f46;">확률 $\dfrac{12}{216} = \dfrac{1}{18} = \dfrac{q}{p}$일 때 $p + q$</div>
+          </div>
+          <div class="answer-value">19</div>
+        </div>
+
+        <div class="tip-grid">
+          <div class="tip-card">
+            <h4>수업 발문 팁</h4>
+            <p style="margin:0;">학생들에게 먼저 <strong>“$(1, 2, 6)$과 $(6, 1, 2)$의 최종 상태가 같을까요?”</strong>라고 물어보세요. 아래 실험실 칩을 번갈아 클릭하면 중간 과정은 다르지만 마지막 줄이 똑같이 ‘앞 앞 앞 앞 앞’으로 수렴하는 걸 즉각 확인합니다.</p>
+          </div>
+          <div class="tip-card">
+            <h4>자습·연습 포인트</h4>
+            <p style="margin:0;">‘전체 뒤집기’처럼 모든 대상에 동시에 작용하는 특수 사건이 섞인 문제는 <strong>특수 사건의 횟수로 먼저 케이스를 나누면</strong> 계산량이 확 줄어듭니다.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ⑦ 인터랙티브 동전 뒤집기 & 주사위 실험실 (가장 마지막 배치) -->
+    <section class="card" style="margin-top:22px;">
+      <div class="viz-header">
+        <h2 class="viz-title"><span class="section-num" style="background:#334155;">★</span> 풀이 복기용 인터랙티브 동전 뒤집기 실험실</h2>
+        <div class="mode-btns">
+          <button type="button" class="btn" id="btn-random">무작위 던지기</button>
+          <button type="button" class="btn" id="btn-ex1">예시 (3, 4, 5)</button>
+          <button type="button" class="btn" id="btn-ex2">예시 (1, 6, 2)</button>
+        </div>
+      </div>
+      <p class="viz-desc">
+        1·2·3회 주사위 눈을 직접 골라 5개 동전이 어떻게 뒤집히는지 단계별로 확인해 보세요. ($k=6$은 5개 전체 뒤집기!)
+      </p>
+
+      <div class="dice-panel" id="dice-panel"></div>
+      <div class="stage-list" id="stage-list"></div>
+      <div class="status-pill ok" id="result-status"></div>
+
+      <div class="all-cases-box">
+        <div class="all-cases-title">성공하는 전체 12가지 순서쌍 (클릭해 바로 확인 · 초록: 6이 0번 / 노랑: 6이 1번)</div>
+        <div class="chip-grid" id="chip-grid"></div>
+      </div>
+    </section>
+
+    <div class="footer">
+      수학 교실 노트 · 고난도 기출 풀이 HTML | 216가지 전체 경우의 수 전수 검증 완료 ($\dfrac{12}{216}=\dfrac{1}{18}$, $p+q=19$).
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const INIT = [1, 1, 0, 0, 0]; // 1=앞, 0=뒤
+      let rolls = [3, 4, 5];
+
+      const GOOD_G1 = [[3,4,5],[3,5,4],[4,3,5],[4,5,3],[5,3,4],[5,4,3]];
+      const GOOD_G2 = [[1,2,6],[1,6,2],[2,1,6],[2,6,1],[6,1,2],[6,2,1]];
+
+      const dicePanel = document.getElementById('dice-panel');
+      const stageList = document.getElementById('stage-list');
+      const resultStatus = document.getElementById('result-status');
+      const chipGrid = document.getElementById('chip-grid');
+
+      function applyRoll(state, k) {
+        const next = state.slice();
+        const flipped = [];
+        if (k <= 5) {
+          next[k - 1] ^= 1;
+          flipped.push(k - 1);
+        } else {
+          for (let i = 0; i < 5; i++) {
+            next[i] ^= 1;
+            flipped.push(i);
+          }
+        }
+        return { next, flipped };
+      }
+
+      function renderDicePanel() {
+        dicePanel.innerHTML = '';
+        ['1회 주사위', '2회 주사위', '3회 주사위'].forEach((label, idx) => {
+          const group = document.createElement('div');
+          group.className = 'die-group';
+          const sp = document.createElement('span');
+          sp.textContent = label;
+          group.appendChild(sp);
+
+          const btns = document.createElement('div');
+          btns.className = 'die-btns';
+          for (let k = 1; k <= 6; k++) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'die-btn' + (k === 6 ? ' six' : '') + (rolls[idx] === k ? ' active' : '');
+            b.textContent = k === 6 ? '6*' : String(k);
+            b.title = k === 6 ? '6: 전체 뒤집기' : `${k}번 동전 뒤집기`;
+            b.addEventListener('click', () => {
+              rolls[idx] = k;
+              renderAll();
+            });
+            btns.appendChild(b);
+          }
+          group.appendChild(btns);
+          dicePanel.appendChild(group);
+        });
+      }
+
+      function makeCoinsHtml(state, flippedIdx) {
+        return `<div class="coins-row">` + state.map((v, i) => {
+          const isFlip = flippedIdx.includes(i);
+          return `<div class="coin-slot">
+            <div class="coin ${v ? 'front' : 'back'} ${isFlip ? 'flipped' : ''}">${v ? '앞' : '뒤'}</div>
+            <span>${i + 1}번</span>
+          </div>`;
+        }).join('') + `</div>`;
+      }
+
+      function renderStages() {
+        let cur = INIT.slice();
+        const rows = [];
+        rows.push({
+          title: '처음 상태',
+          sub: '1·2번 앞 / 3·4·5번 뒤',
+          state: cur.slice(),
+          flipped: []
+        });
+
+        rolls.forEach((k, idx) => {
+          const res = applyRoll(cur, k);
+          cur = res.next;
+          rows.push({
+            title: `${idx + 1}회 결과 (눈 ${k})`,
+            sub: k === 6 ? '모든 동전 뒤집기' : `${k}번 동전 뒤집기`,
+            state: cur.slice(),
+            flipped: res.flipped
+          });
+        });
+
+        stageList.innerHTML = rows.map(r => `
+          <div class="stage-row">
+            <div class="stage-label">
+              <strong>${r.title}</strong>
+              <span>${r.sub}</span>
+            </div>
+            ${makeCoinsHtml(r.state, r.flipped)}
+          </div>
+        `).join('');
+
+        const fronts = cur.reduce((a, b) => a + b, 0);
+        if (fronts === 5) {
+          resultStatus.className = 'status-pill ok';
+          resultStatus.textContent = `✓ 성공! (${rolls.join(', ')}) 시행 후 5개 모두 앞면입니다.`;
+        } else {
+          resultStatus.className = 'status-pill fail';
+          resultStatus.textContent = `✗ 실패 (${rolls.join(', ')}) — 앞면 ${fronts}개, 뒷면 ${5 - fronts}개`;
+        }
+      }
+
+      function renderChips() {
+        const curKey = rolls.join(',');
+        chipGrid.innerHTML = '';
+        const addChip = (arr, cls) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `case-chip ${cls}` + (arr.join(',') === curKey ? ' selected' : '');
+          b.textContent = `(${arr.join(', ')})`;
+          b.addEventListener('click', () => {
+            rolls = arr.slice();
+            renderAll();
+          });
+          chipGrid.appendChild(b);
+        };
+        GOOD_G1.forEach(a => addChip(a, 'g1'));
+        GOOD_G2.forEach(a => addChip(a, 'g2'));
+      }
+
+      function renderAll() {
+        renderDicePanel();
+        renderStages();
+        renderChips();
+      }
+
+      document.getElementById('btn-random').addEventListener('click', () => {
+        rolls = [1, 2, 3].map(() => 1 + Math.floor(Math.random() * 6));
+        renderAll();
+      });
+      document.getElementById('btn-ex1').addEventListener('click', () => {
+        rolls = [3, 4, 5];
+        renderAll();
+      });
+      document.getElementById('btn-ex2').addEventListener('click', () => {
+        rolls = [1, 6, 2];
+        renderAll();
+      });
+
+      const accList = Array.from(document.querySelectorAll('details.acc'));
+      document.getElementById('btn-expand-all').addEventListener('click', () => {
+        accList.forEach(d => d.open = true);
+      });
+      document.getElementById('btn-collapse-all').addEventListener('click', () => {
+        accList.forEach(d => d.open = false);
+      });
+
+      renderAll();
+
+      window.addEventListener('load', () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
