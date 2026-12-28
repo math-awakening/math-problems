@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2024학년도 10월 고1 전국연합학력평가 수학 30번</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --red: #b91c1c;
+      --red-soft: #fef2f2;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 280px);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    .header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border: none;
+      padding: 26px 28px;
+    }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .badge.accent { background: #fbbf24; color: #0f172a; border-color: #fbbf24; }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+
+    .hero-sub { margin: 0 0 18px; color: #cbd5e1; font-size: 0.92rem; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.86rem;
+    }
+
+    .info-item > span { display: block; font-size: 0.74rem; color: #93c5fd; margin-bottom: 2px; }
+    .info-item strong { font-weight: 700; color: #ffffff; }
+
+    .source-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.82rem;
+      color: #dbeafe;
+    }
+
+    .source-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+    .source-links a {
+      color: #ffffff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      transition: background 0.15s ease;
+    }
+
+    .source-links a:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* Problem Card */
+    .problem-card { border: 2px solid #cbd5e1; background: #ffffff; padding: 26px 28px; }
+
+    .problem-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px solid #0f172a;
+    }
+
+    .problem-no { font-family: 'Noto Serif KR', serif; font-size: 1.25rem; font-weight: 700; color: #0f172a; }
+
+    .problem-points {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .problem-body {
+      font-family: 'Noto Serif KR', 'Noto Sans KR', serif;
+      font-size: 1.03rem;
+      line-height: 1.9;
+      color: #0f172a;
+      word-break: keep-all;
+    }
+
+    .problem-body p { margin: 0 0 12px; }
+
+    .cond-box {
+      border: 1.4px solid #334155;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 14px 0 14px;
+      background: #fafcff;
+    }
+
+    .cond-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .cond-item:last-child { margin-bottom: 0; }
+    .cond-label { font-weight: 700; white-space: nowrap; color: #0f172a; }
+    .cond-text { flex: 1; overflow-x: auto; }
+
+    .problem-footer-note {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Accordion */
+    .accordion-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 12px;
+    }
+
+    .accordion-toolbar p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+    .mode-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .btn {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: #e2e8f0; }
+    .btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+    details.acc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    details.acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background 0.15s ease;
+    }
+
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc summary:hover { background: var(--surface-soft); }
+    .summary-left { display: flex; align-items: center; gap: 10px; }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .summary-hint {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    details.acc[open] summary { border-bottom: 1px solid var(--border); background: var(--surface-soft); }
+    details.acc[open] .summary-hint { color: var(--primary); background: var(--primary-soft); border-color: #bfdbfe; }
+    .acc-body { padding: 20px 22px; font-size: 0.94rem; }
+
+    .clue-box {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: var(--surface-soft);
+    }
+
+    .step-card:last-child { margin-bottom: 0; }
+    .step-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+
+    .step-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .concept-pill {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99f6e4;
+    }
+
+    .math-block {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+
+    .case-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .case-table th, .case-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .case-table th { background: #f1f5f9; font-weight: 700; color: #334155; }
+    .case-table tr:last-child td { border-bottom: none; }
+
+    .pill-ok {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #6ee7b7;
+    }
+
+    .pill-no {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid #fecaca;
+    }
+
+    .trap-list { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+
+    .answer-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1px solid #6ee7b7;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+
+    .answer-value { font-size: 1.8rem; font-weight: 800; color: var(--emerald); letter-spacing: -0.02em; }
+
+    .tip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+
+    .tip-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+
+    .tip-card h4 { margin: 0 0 6px; font-size: 0.9rem; color: var(--primary); }
+
+    /* Interactive Canvas */
+    .viz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .viz-title { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 700; margin: 0; }
+    .viz-desc { margin: 0 0 12px; font-size: 0.86rem; color: var(--text-muted); }
+
+    .control-bar {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .slider-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .slider-row label { font-size: 0.86rem; font-weight: 700; min-width: 140px; }
+    .slider-row input[type="range"] { flex: 1; min-width: 150px; accent-color: var(--primary); }
+
+    .readout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+
+    .readout-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    .readout-box > span { display: block; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 2px; }
+    .readout-box strong { font-size: 0.94rem; color: var(--text); }
+    .readout-box.ok strong { color: var(--emerald); }
+
+    .canvas-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      padding: 8px;
+    }
+
+    canvas#graph-canvas { display: block; width: 100%; height: 370px; }
+
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 14px; height: 4px; border-radius: 99px; display: inline-block; }
+    .swatch-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    .footer { text-align: center; font-size: 0.78rem; color: var(--text-muted); margin-top: 24px; }
+
+    @media (max-width: 600px) {
+      body { padding: 14px 10px 40px; }
+      .card, .hero-card, .problem-card { padding: 18px; }
+      details.acc summary { padding: 14px 16px; }
+      .acc-body { padding: 16px; }
+      h1 { font-size: 1.28rem; }
+      canvas#graph-canvas { height: 290px; }
+    }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .mode-btns, .control-bar { display: none; }
+      details.acc { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-meta">
+      <span class="brand-tag">수학 교실 노트 · 기출 고난도 풀이 노트</span>
+      <span>2026년 12월 27일 (일) · 고1·고2 편</span>
+    </div>
+
+    <!-- ① 상단 출제 정보 카드 -->
+    <section class="card hero-card">
+      <div class="badge-row">
+        <span class="badge accent">상위권(1~2등급) 변별 고난도</span>
+        <span class="badge">2024학년도 10월 전국연합학력평가</span>
+        <span class="badge">고1 수학 · 30번</span>
+      </div>
+      <h1>2024학년도 10월 고1 전국연합학력평가 수학 30번</h1>
+      <p class="hero-sub">2024년 10월 15일 시행 · 경기도교육청 주관 · 집합의 원소 개수·합 조건과 이차함수 축의 대칭성 결합 문항</p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span>출제 기관</span>
+          <strong>경기도교육청</strong>
+        </div>
+        <div class="info-item">
+          <span>시행일 / 학년도</span>
+          <strong>2024년 10월 15일 · 2024학년도</strong>
+        </div>
+        <div class="info-item">
+          <span>학년 / 문항 번호</span>
+          <strong>고1 · 30번 (4점 단답형)</strong>
+        </div>
+        <div class="info-item">
+          <span>단원</span>
+          <strong>고1 수학 · 집합과 이차함수</strong>
+        </div>
+        <div class="info-item">
+          <span>핵심 사고</span>
+          <strong>대칭축 = 원소의 평균</strong>
+        </div>
+        <div class="info-item">
+          <span>정답 검증 여부</span>
+          <strong>검증 완료</strong>
+        </div>
+      </div>
+
+      <div class="source-box">
+        <strong>출처 및 참고 링크</strong>
+        <div class="source-links">
+          <a href="https://lambdaalgo.co.kr/24%EB%85%8410%EC%9B%94%EA%B3%A01/" target="_blank" rel="noopener">람다알고 전문항·해설</a>
+          <a href="https://www.youtube.com/watch?v=NUSjfzXBEqk" target="_blank" rel="noopener">상세 해설 강의(YouTube)</a>
+          <a href="https://m.youtube.com/shorts/UOJyP69LBOA" target="_blank" rel="noopener">핵심 1분 풀이(Shorts)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ② 출제 문제 -->
+    <section class="card problem-card">
+      <div class="problem-header">
+        <span class="problem-no">30.</span>
+        <span class="problem-points">고1 수학 · 4점 (단답형)</span>
+      </div>
+      <div class="problem-body">
+        <p>
+          최고차항의 계수가 양수인 이차함수 $f(x)$와 최고차항의 계수가 음수인 이차함수 $g(x)$에 대하여 두 집합
+          $$X = \{\,x \mid |f(x)| = 1,\; x\text{는 실수}\,\}, \qquad Y = \{\,x \mid |g(x)| = 1,\; x\text{는 실수}\,\}$$
+          가 다음 조건을 만족시킨다.
+        </p>
+        <div class="cond-box">
+          <div class="cond-item">
+            <span class="cond-label">(가)</span>
+            <div class="cond-text">
+              $n(X \cap Y) = 3, \qquad n(X \cup Y) = 4$
+            </div>
+          </div>
+          <div class="cond-item">
+            <span class="cond-label">(나)</span>
+            <div class="cond-text">
+              집합 $X \cap Y$의 모든 원소의 합은 $3$이고, 집합 $X \cup Y$의 모든 원소의 합은 $8$이다.
+            </div>
+          </div>
+        </div>
+        <p style="margin-bottom:0;">
+          $f(2) < f(1)$일 때, $f(7) - g(9)$의 값을 구하시오.
+        </p>
+      </div>
+      <div class="problem-footer-note">
+        <span>출처: 2024학년도 10월 고1 전국연합학력평가 수학 30번 (2024년 10월 15일 시행, 경기도교육청)</span>
+        <span>저작권 보호를 위해 시험지 이미지 대신 수식 텍스트로 재구성</span>
+      </div>
+    </section>
+
+    <!-- 아코디언 제어 바 -->
+    <div class="accordion-toolbar">
+      <p>먼저 스스로 풀어 본 뒤, 필요한 단계부터 하나씩 펼쳐 보세요.</p>
+      <div class="mode-btns">
+        <button type="button" class="btn" id="btn-expand-all">풀이 전체 펼치기</button>
+        <button type="button" class="btn" id="btn-collapse-all">풀이 전체 접기</button>
+      </div>
+    </div>
+
+    <!-- ③ 출발 실마리 -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#0f766e;">1</span> [출발 실마리] — 문제를 여는 첫 개념적 접근 한 줄</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <div class="clue-box">
+          “방정식 $|f(x)| = 1$의 해는 두 직선 $y = \pm 1$과의 교점이므로 <strong>이차함수의 대칭축에 대해 쌍을 이룹니다!</strong> 즉, 원소 $3$개짜리 집합의 평균이 곧 축 $x = 1$, 원소 $4$개짜리 집합의 평균이 곧 축 $x = 2$입니다.”
+        </div>
+        <p style="margin:12px 0 0; color:var(--text-muted);">
+          복잡하게 네 가지 그래프를 모두 그릴 필요가 없습니다. <strong>(원소의 합) = (원소의 개수) × (대칭축)</strong> 한 줄이면 두 이차함수의 축이 즉시 튀어나옵니다!
+        </p>
+      </div>
+    </details>
+
+    <!-- ④ 단계별 [사용 개념 + 핵심 해설] -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#1d4ed8;">2</span> 단계별 [사용 개념 + 핵심 해설]</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 1</span>
+            <span class="concept-pill">집합의 원소 개수 공식</span>
+            <strong>$(n(X),\, n(Y))$를 $(3, 4)$ 또는 $(4, 3)$으로 압축</strong>
+          </div>
+          <p style="margin:0;">
+            조건 (가)에서 $n(X \cap Y) = 3,\; n(X \cup Y) = 4$이므로 $3 \le n(X), n(Y) \le 4$입니다.
+          </p>
+          <div class="math-block">
+            $$n(X) + n(Y) = n(X \cup Y) + n(X \cap Y) = 4 + 3 = 7$$
+          </div>
+          <p style="margin:0;">
+            따라서 $(n(X),\, n(Y)) = (3, 4)$ 또는 $(4, 3)$ 두 경우뿐이며, 작은 쪽 집합이 곧 $X \cap Y$, 큰 쪽 집합이 곧 $X \cup Y$입니다.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 2</span>
+            <span class="concept-pill">이차함수 대칭성 · 평균</span>
+            <strong>$f(2) < f(1)$ 조건으로 $(n(X),\, n(Y)) = (4, 3)$ 확정</strong>
+          </div>
+          <table class="case-table">
+            <thead>
+              <tr>
+                <th>경우</th>
+                <th>$X \cap Y$ (합 3)</th>
+                <th>$f(x)$의 대칭축</th>
+                <th>$f(2) < f(1)$ 판정</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>$n(X)=3,\, n(Y)=4$</td>
+                <td>$X$ (원소 3개)</td>
+                <td>$x = \dfrac{3}{3} = 1$ (아래로 볼록)</td>
+                <td><span class="pill-no">탈락 ($f(1) < f(2)$)</span></td>
+              </tr>
+              <tr>
+                <td><strong>$n(X)=4,\, n(Y)=3$</strong></td>
+                <td>$Y$ (원소 3개)</td>
+                <td>$x = \dfrac{8}{4} = 2$ (아래로 볼록)</td>
+                <td><span class="pill-ok">성립 ($f(2) < f(1)$)</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="margin:10px 0 0;">
+            따라서 $g(x)$의 축은 $x = 1$이고 $y = 1$에 접하며, $f(x)$의 축은 $x = 2$이고 $y = \pm 1$과 모두 서로 다른 두 점에서 만납니다.
+          </p>
+          <div class="math-block">
+            $$g(x) = k(x - 1)^2 + 1\;(k < 0), \qquad f(x) = t(x - 2)^2 + s\;(t > 0)$$
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 3</span>
+            <span class="concept-pill">포함 관계 · 원소 매칭</span>
+            <strong>$Y \subset X$와 대칭성으로 집합 $X, Y$ 완성</strong>
+          </div>
+          <p style="margin:0;">
+            • $Y$는 $x = 1$ 대칭이고 원소 $1$을 포함하므로 어떤 $b > 0$에 대해 $Y = \{1 - b,\; 1,\; 1 + b\}$.<br />
+            • $X$는 $x = 2$ 대칭이고 $Y \subset X$이므로, $1$과 $x=2$ 대칭인 $3$이 반드시 $X$에 포함됩니다!
+          </p>
+          <p style="margin:8px 0 0;">
+            $X$의 네 원소 중 $1$보다 작은 원소는 $1 - b$뿐이고 $1$과 $3$ 사이에는 원소가 없으므로, $1 + b$는 반드시 $3$이어야 합니다($b = 2$)!
+          </p>
+          <div class="math-block">
+            $$b = 2 \implies Y = \{-1,\; 1,\; 3\}, \qquad X = \{-1,\; 1,\; 3,\; 5\}$$
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 4</span>
+            <span class="concept-pill">연립방정식</span>
+            <strong>$f(x),\, g(x)$의 식 결정</strong>
+          </div>
+          <p style="margin:0;">
+            아래로 볼록한 $f(x)$는 바깥 근에서 $y=1$, 안쪽 근에서 $y=-1$을 지납니다. 즉 $f(-1) = 1,\; f(1) = -1$:
+          </p>
+          <div class="math-block">
+            $$\begin{cases} 9t + s = 1 \\ t + s = -1 \end{cases} \implies t = \frac{1}{4},\;\; s = -\frac{5}{4} \implies f(x) = \frac{1}{4}(x - 2)^2 - \frac{5}{4}$$
+          </div>
+          <p style="margin:0;">
+            위로 볼록한 $g(x)$는 $g(-1) = -1$이므로 $4k + 1 = -1 \implies k = -\dfrac{1}{2}$:
+          </p>
+          <div class="math-block">
+            $$g(x) = -\frac{1}{2}(x - 1)^2 + 1$$
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span class="step-tag">STEP 5</span>
+            <span class="concept-pill">최종 계산</span>
+            <strong>$f(7) - g(9)$ 값 구하기</strong>
+          </div>
+          <div class="math-block">
+            $$f(7) = \frac{1}{4}(25) - \frac{5}{4} = 5, \qquad g(9) = -\frac{1}{2}(64) + 1 = -31$$
+            $$f(7) - g(9) = 5 - (-31) = \mathbf{36}$$
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ⑤ 자주 빠지는 함정 & 오답 포인트 -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#b45309;">3</span> [자주 빠지는 함정 &amp; 오답 포인트]</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <ul class="trap-list">
+          <li>
+            <strong>$f(x)$의 꼭짓점이 $y = 1$에 접할 수 있다고 착각하는 실수:</strong> 최고차항 계수가 양수인 이차함수가 $y=1$에 접하면 $y=-1$과는 만나지 않아 원소가 <strong>1개</strong>뿐입니다. 원소가 3개이려면 반드시 $y = -1$에 접해야 합니다.
+          </li>
+          <li>
+            <strong>$X$에서 $f(-1)=-1,\; f(1)=1$로 반대로 대입하는 실수:</strong> $f(x)$는 아래로 볼록하므로 대칭축 $x=2$에 가까운 $1, 3$에서 더 작은 값($y=-1$), 먼 $-1, 5$에서 더 큰 값($y=1$)을 가집니다.
+          </li>
+          <li>
+            <strong>부호 실수 ($5 - 31 = -26$):</strong> $g(9) = -31$이므로 $f(7) - g(9) = 5 - (-31) = +36$입니다.
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ⑥ 최종 정답 및 수업·자습 활용 팁 -->
+    <details class="acc">
+      <summary>
+        <span class="summary-left"><span class="section-num" style="background:#047857;">4</span> [최종 정답] 및 수업·자습 활용 팁</span>
+        <span class="summary-hint">펼쳐서 확인</span>
+      </summary>
+      <div class="acc-body">
+        <div class="answer-banner">
+          <div>
+            <div style="font-size:0.8rem; font-weight:700; color:var(--emerald);">2024학년도 10월 고1 학평 수학 30번 최종 정답</div>
+            <div style="font-size:0.88rem; color:#065f46;">$f(x)=\dfrac{1}{4}(x-2)^2-\dfrac{5}{4},\;\; g(x)=-\dfrac{1}{2}(x-1)^2+1$일 때 $f(7)-g(9)$</div>
+          </div>
+          <div class="answer-value">36</div>
+        </div>
+
+        <div class="tip-grid">
+          <div class="tip-card">
+            <h4>수업 발문 팁</h4>
+            <p style="margin:0;">학생들에게 <strong>“원소들의 구체적인 값을 하나도 모르는데 두 이차함수의 대칭축을 바로 알 수 있을까요?”</strong>라고 던져 보세요. 이차함수의 대칭성과 평균의 관계를 체득시키는 최고의 예시 문항입니다.</p>
+          </div>
+          <div class="tip-card">
+            <h4>자습·연습 포인트</h4>
+            <p style="margin:0;">고1 30번 단골인 <strong>집합 + 방정식 $|f(x)|=k$</strong> 유형은 `합 = 개수 × 축`으로 축을 먼저 고정하면 절반 이상 풀린 것이나 다름없습니다.</p>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ⑦ 인터랙티브 그래프 탐색실 (가장 마지막 배치) -->
+    <section class="card" style="margin-top:22px;">
+      <div class="viz-header">
+        <h2 class="viz-title"><span class="section-num" style="background:#334155;">★</span> 풀이 복기용 인터랙티브 그래프 탐색실</h2>
+        <div class="mode-btns" id="layer-btns">
+          <button type="button" class="btn active" data-layer="all">전체 보기</button>
+          <button type="button" class="btn" data-layer="X">$X = \{-1, 1, 3, 5\}$ 강조</button>
+          <button type="button" class="btn" data-layer="Y">$Y = \{-1, 1, 3\}$ 강조</button>
+        </div>
+      </div>
+      <p class="viz-desc">
+        두 이차함수 $f(x)$, $g(x)$와 두 직선 $y = \pm 1$의 교점이 어떻게 집합 $X, Y$를 이루는지 확인하고, 슬라이더로 $f(x)$의 대칭축 $m$을 옮겨 조건 (가)·(나)가 깨지는 모습을 직접 관찰해 보세요.
+      </p>
+
+      <div class="control-bar">
+        <div class="slider-row">
+          <label for="m-slider">$f(x)$ 대칭축 $m$:</label>
+          <input type="range" id="m-slider" min="0.5" max="3.5" step="0.1" value="2" />
+          <strong style="min-width:66px; text-align:right;" id="m-display">m = 2.0</strong>
+          <button type="button" class="btn" id="btn-reset">정답 복원</button>
+        </div>
+        <div class="readout-grid">
+          <div class="readout-box">
+            <span>집합 $X$ (원소 4개)</span>
+            <strong id="val-x">{-1.0, 1.0, 3.0, 5.0}</strong>
+          </div>
+          <div class="readout-box">
+            <span>집합 $Y$ (원소 3개, 고정)</span>
+            <strong>{-1, 1, 3}</strong>
+          </div>
+          <div class="readout-box ok" id="box-match">
+            <span>조건 (가)·(나) 만족 여부</span>
+            <strong id="val-match">완벽 일치! (합 3, 합 8)</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="graph-canvas"></canvas>
+      </div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:#1d4ed8;"></span>$y = f(x)$ (아래로 볼록, 축 $x = m$)</span>
+        <span class="legend-item"><span class="swatch" style="background:#d97706;"></span>$y = g(x)$ (위로 볼록, 축 $x = 1$)</span>
+        <span class="legend-item"><span class="swatch-dot" style="background:#1d4ed8;"></span>$X$의 원소 교점</span>
+        <span class="legend-item"><span class="swatch-dot" style="background:#d97706;"></span>$Y$의 원소 교점</span>
+      </div>
+    </section>
+
+    <div class="footer">
+      수학 교실 노트 · 고난도 기출 풀이 HTML | 모든 방정식·집합·정답($36$)은 정밀 검증되었습니다.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let layer = 'all';
+      let mAxis = 2.0;
+
+      const canvas = document.getElementById('graph-canvas');
+      const ctx = canvas.getContext('2d');
+      const slider = document.getElementById('m-slider');
+      const mDisplay = document.getElementById('m-display');
+      const valX = document.getElementById('val-x');
+      const valMatch = document.getElementById('val-match');
+      const boxMatch = document.getElementById('box-match');
+      const layerBtns = Array.from(document.querySelectorAll('#layer-btns button'));
+
+      function fVal(x) { return 0.25 * (x - mAxis) * (x - mAxis) - 1.25; }
+      function gVal(x) { return -0.5 * (x - 1) * (x - 1) + 1; }
+
+      function getXPoints() {
+        // f(x) = -1 => (x-m)^2 = 1 => m-1, m+1
+        // f(x) = 1 => (x-m)^2 = 9 => m-3, m+3
+        return [
+          { x: mAxis - 3, y: 1 },
+          { x: mAxis - 1, y: -1 },
+          { x: mAxis + 1, y: -1 },
+          { x: mAxis + 3, y: 1 }
+        ];
+      }
+
+      const Y_PTS = [
+        { x: -1, y: -1 },
+        { x: 1, y: 1 },
+        { x: 3, y: -1 }
+      ];
+
+      function updateReadouts() {
+        mDisplay.textContent = `m = ${mAxis.toFixed(1)}`;
+        const xs = getXPoints().map(p => p.x.toFixed(1));
+        valX.textContent = `{${xs.join(', ')}}`;
+
+        if (Math.abs(mAxis - 2.0) < 0.01) {
+          boxMatch.className = 'readout-box ok';
+          valMatch.textContent = '완벽 일치! (합 3, 합 8)';
+        } else {
+          boxMatch.className = 'readout-box';
+          valMatch.textContent = `불일치 (X 원소 합 = ${(4 * mAxis).toFixed(1)})`;
+        }
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(240, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { w: rect.width, h: rect.height };
+      }
+
+      function draw() {
+        const { w, h } = resizeCanvas();
+        ctx.clearRect(0, 0, w, h);
+
+        const xMin = -2.6, xMax = 6.2;
+        const yMin = -2.6, yMax = 2.6;
+        const padL = 38, padR = 18, padT = 18, padB = 28;
+        const pw = w - padL - padR;
+        const ph = h - padT - padB;
+        const toX = x => padL + ((x - xMin) / (xMax - xMin)) * pw;
+        const toY = y => padT + ((yMax - y) / (yMax - yMin)) * ph;
+
+        // Grid
+        ctx.strokeStyle = '#eef2f7';
+        ctx.lineWidth = 1;
+        for (let gx = -2; gx <= 6; gx++) {
+          ctx.beginPath(); ctx.moveTo(toX(gx), padT); ctx.lineTo(toX(gx), h - padB); ctx.stroke();
+        }
+        for (let gy = -2; gy <= 2; gy++) {
+          ctx.beginPath(); ctx.moveTo(padL, toY(gy)); ctx.lineTo(w - padR, toY(gy)); ctx.stroke();
+        }
+
+        // Axes
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(padL, toY(0)); ctx.lineTo(w - padR, toY(0)); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(toX(0), padT); ctx.lineTo(toX(0), h - padB); ctx.stroke();
+
+        // Ticks
+        ctx.fillStyle = '#64748b';
+        ctx.font = '11px Noto Sans KR, sans-serif';
+        ctx.textAlign = 'center';
+        for (let gx = -2; gx <= 6; gx++) {
+          if (gx === 0) continue;
+          ctx.fillText(String(gx), toX(gx), toY(0) + 15);
+        }
+        ctx.textAlign = 'right';
+        for (let gy = -2; gy <= 2; gy++) {
+          if (gy === 0) continue;
+          ctx.fillText(String(gy), padL - 6, toY(gy) + 4);
+        }
+
+        // Reference lines y = 1 and y = -1
+        ctx.save();
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([5, 5]);
+        [1, -1].forEach(yv => {
+          ctx.beginPath(); ctx.moveTo(padL, toY(yv)); ctx.lineTo(w - padR, toY(yv)); ctx.stroke();
+        });
+        ctx.restore();
+
+        ctx.fillStyle = '#334155';
+        ctx.font = '700 10.5px Noto Sans KR, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('y = 1', padL + 6, toY(1) - 6);
+        ctx.fillText('y = -1', padL + 6, toY(-1) + 13);
+
+        // Axis of symmetry dashed line x = m
+        ctx.save();
+        ctx.strokeStyle = '#93c5fd';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([3, 3]);
+        ctx.beginPath(); ctx.moveTo(toX(mAxis), padT); ctx.lineTo(toX(mAxis), h - padB); ctx.stroke();
+        ctx.restore();
+
+        // g(x) parabola
+        const alphaG = layer === 'X' ? 0.2 : 1.0;
+        ctx.save();
+        ctx.globalAlpha = alphaG;
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 260; i++) {
+          const x = xMin + (i / 260) * (xMax - xMin);
+          const y = gVal(x);
+          const px = toX(x), py = toY(y);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // f(x) parabola
+        const alphaF = layer === 'Y' ? 0.2 : 1.0;
+        ctx.save();
+        ctx.globalAlpha = alphaF;
+        ctx.strokeStyle = '#1d4ed8';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        for (let i = 0; i <= 260; i++) {
+          const x = xMin + (i / 260) * (xMax - xMin);
+          const y = fVal(x);
+          const px = toX(x), py = toY(y);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Points Y
+        if (layer !== 'X') {
+          Y_PTS.forEach(p => {
+            ctx.fillStyle = '#d97706';
+            ctx.beginPath(); ctx.arc(toX(p.x), toY(p.y), 6, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6; ctx.stroke();
+          });
+        }
+
+        // Points X
+        if (layer !== 'Y') {
+          getXPoints().forEach(p => {
+            ctx.fillStyle = '#1d4ed8';
+            ctx.beginPath(); ctx.arc(toX(p.x), toY(p.y), 5, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4; ctx.stroke();
+          });
+        }
+      }
+
+      function renderAll() {
+        updateReadouts();
+        draw();
+      }
+
+      layerBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          layerBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          layer = btn.dataset.layer;
+          renderAll();
+        });
+      });
+
+      slider.addEventListener('input', () => {
+        mAxis = parseFloat(slider.value);
+        renderAll();
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        mAxis = 2.0;
+        slider.value = '2';
+        layer = 'all';
+        layerBtns.forEach(b => b.classList.toggle('active', b.dataset.layer === 'all'));
+        renderAll();
+      });
+
+      const accList = Array.from(document.querySelectorAll('details.acc'));
+      document.getElementById('btn-expand-all').addEventListener('click', () => {
+        accList.forEach(d => d.open = true);
+      });
+      document.getElementById('btn-collapse-all').addEventListener('click', () => {
+        accList.forEach(d => d.open = false);
+      });
+
+      window.addEventListener('resize', draw);
+      renderAll();
+
+      window.addEventListener('load', () => {
+        if (window.renderMathInElement) {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
