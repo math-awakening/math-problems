@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2025학년도 사관학교 1차 선발시험 수학 공통 22번 풀이</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --ink: #182033;
+    --muted: #5a657c;
+    --line: #e2e8f0;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-border: #bfdbfe;
+    --green: #0f766e;
+    --green-soft: #f0fdfa;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --shadow: 0 10px 28px rgba(24, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 16px 56px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    line-height: 1.72;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  /* ① 상단 출제 정보 카드 */
+  .hero {
+    padding: 24px 26px;
+    background: linear-gradient(135deg, #162447 0%, #1f4068 60%, #1d4ed8 100%);
+    color: #fff;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    letter-spacing: -0.01em;
+  }
+  .badge.accent {
+    background: #fde68a;
+    color: #78350f;
+    border-color: #fcd34d;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    line-height: 1.38;
+    letter-spacing: -0.02em;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    font-size: 13px;
+  }
+  .meta-item span {
+    display: block;
+    font-size: 11px;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 2px;
+  }
+  .meta-item strong { font-weight: 600; color: #fff; }
+  .links-bar {
+    padding: 12px 24px;
+    background: #f8fafc;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .links-bar strong { color: var(--ink); font-size: 12px; }
+  .links-bar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .links-bar a:hover { text-decoration: underline; }
+
+  /* ② 출제 문제 */
+  .problem-card { padding: 26px; }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .problem-box {
+    background: #fcfdff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 20px 22px;
+    font-size: 16px;
+    line-height: 1.85;
+  }
+  .cond-box {
+    margin: 14px 0;
+    padding: 14px 18px;
+    background: #f8fafc;
+    border-left: 3.5px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+  }
+  .cond-box p { margin: 6px 0; }
+  .problem-box .score {
+    float: right;
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .note-caption {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ③~⑥ 아코디언 */
+  details.acc {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.acc summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 15.5px;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  details.acc summary::-webkit-details-marker { display: none; }
+  details.acc summary:hover { background: #f8fafc; }
+  .acc-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .pill.blue { background: var(--accent-soft); color: var(--accent); }
+  .pill.purple { background: var(--purple-soft); color: var(--purple); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .pill.green { background: var(--green-soft); color: var(--green); }
+  .chev {
+    font-size: 12px;
+    color: var(--muted);
+    transition: transform 0.2s ease;
+  }
+  details.acc[open] .chev { transform: rotate(180deg); }
+  .acc-body {
+    padding: 0 22px 22px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .clue-quote {
+    margin: 16px 0 0;
+    padding: 14px 16px;
+    background: var(--accent-soft);
+    border-radius: 12px;
+    border: 1px solid var(--accent-border);
+    font-weight: 600;
+    color: #1e3a8a;
+  }
+  .step {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fcfdff;
+  }
+  .step-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .step-num {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--accent);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .step-concept {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--purple);
+    background: var(--purple-soft);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .step p { margin: 6px 0; }
+  .trap-list {
+    margin: 14px 0 0;
+    padding-left: 18px;
+  }
+  .trap-list li { margin-bottom: 10px; }
+  .trap-list li strong { color: var(--amber); }
+  .answer-banner {
+    margin: 16px 0 14px;
+    padding: 16px 18px;
+    background: var(--green-soft);
+    border: 1.5px solid #99f6e4;
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .answer-banner .ans-val {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--green);
+  }
+  .tip-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: #334155;
+  }
+  .tip-list li { margin-bottom: 8px; }
+
+  /* ⑦ 인터랙티브 탐색실 */
+  .lab-card { padding: 24px 26px; }
+  .lab-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .lab-header h2 {
+    margin: 6px 0 4px;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+  }
+  .lab-header p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .toggle-btn {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .toggle-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .toggle-btn.secondary.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .canvas-wrap {
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 10px;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .ctrl-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .ctrl-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .ctrl-top .val {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .readout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .readout {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+  }
+  .readout.ok {
+    background: var(--green-soft);
+    border-color: #99f6e4;
+  }
+  .readout span {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 2px;
+  }
+  .readout strong {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend i {
+    display: inline-block;
+    width: 14px;
+    height: 3.5px;
+    border-radius: 99px;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+  @media (max-width: 600px) {
+    .hero { padding: 20px; }
+    .problem-card, .lab-card { padding: 18px; }
+    .problem-box { font-size: 15px; padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ① 상단 출제 정보 카드 -->
+  <section class="card">
+    <div class="hero">
+      <div class="badges">
+        <span class="badge accent">사관학교 1차 선발시험</span>
+        <span class="badge">2024년 7월 27일 시행 · 2025학년도</span>
+        <span class="badge">공통 22번 · 단답형</span>
+      </div>
+      <h1>2025학년도 사관학교 1차 선발시험 수학 영역 공통 22번</h1>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span>출제 기관</span>
+          <strong>육·해·공·국군간호사관학교 공동 출제</strong>
+        </div>
+        <div class="meta-item">
+          <span>단원 · 핵심 유형</span>
+          <strong>수학Ⅱ · 연속성과 정적분 (경우 나누기)</strong>
+        </div>
+        <div class="meta-item">
+          <span>배점 · 문항 형태</span>
+          <strong>4점 · 단답형</strong>
+        </div>
+        <div class="meta-item">
+          <span>검증 상태</span>
+          <strong>문항·수식·정답 검증 완료 (156)</strong>
+        </div>
+      </div>
+    </div>
+    <div class="links-bar">
+      <strong>참고 출처</strong>
+      <a href="https://mathdojang.com/problems/8ae46e84-e84e-458e-a257-a2e8df552e02" target="_blank" rel="noopener">수학도장 문항 페이지</a>
+      <a href="https://horaeng.com/428" target="_blank" rel="noopener">2025학년도 사관학교 시행일·기출 자료</a>
+      <a href="https://www.youtube.com/watch?v=0-qvPBVFFn0" target="_blank" rel="noopener">마더텅 해설 영상</a>
+      <a href="https://www.youtube.com/watch?v=j5N9IjPKY9Y" target="_blank" rel="noopener">2분 간단 해설(YouTube)</a>
+    </div>
+  </section>
+
+  <!-- ② 출제 문제 -->
+  <section class="card problem-card">
+    <div class="section-label">출제 문제</div>
+    <div class="problem-box">
+      <p style="margin:0 0 8px;">
+        함수 $f(x) = x^2 - 2x$와 최고차항의 계수가 $1$인 삼차함수 $g(x)$에 대하여 실수 전체의 집합에서 연속인 함수 $h(x)$가 다음 조건을 만족시킨다.
+      </p>
+      <div class="cond-box">
+        <p>(가) 모든 실수 $x$에 대하여 $\{h(x) - f(x)\}\{h(x) - g(x)\} = 0$이다.</p>
+        <p>(나) $h(k)h(k+2) \le 0$을 만족시키는 서로 다른 실수 $k$의 개수는 $3$이다.</p>
+      </div>
+      <p style="margin:8px 0 0;">
+        $$\int_{-3}^{2} h(x)\,dx = 26$$
+        이고 $h(10) > 80$일 때, $h(1) + h(6) + h(9)$의 값을 구하시오. <span class="score">[4점]</span>
+      </p>
+    </div>
+    <p class="note-caption">※ 저작권 부담을 줄이기 위해 시험지 원문 이미지 대신 텍스트로 정리했으며, 아래 시각 자료와 해설은 직접 작성했습니다.</p>
+  </section>
+
+  <!-- ③ 출발 실마리 -->
+  <details class="acc">
+    <summary>
+      <span class="acc-title"><span class="pill blue">STEP 0</span> 출발 실마리 — 문제를 여는 첫 생각</span>
+      <span class="chev">▼</span>
+    </summary>
+    <div class="acc-body">
+      <div class="clue-quote">
+        연속함수 $h(x)$가 단 한 번이라도 $x$축을 <strong>부호 변화하며 통과</strong>하면, $h(k)h(k+2) < 0$을 만족하는 실수 $k$가 열린구간으로 <strong>무한히 많이</strong> 생깁니다.
+      </div>
+      <p style="margin-top:12px;">
+        따라서 조건 (나)의 해가 유한 개(딱 $3$개)가 되려면 $h(x)$는 부호가 바뀌지 않고, $x \to \infty$일 때 $f(x), g(x) \to +\infty$이므로 모든 실수 $x$에서 <strong>$h(x) \ge 0$</strong>이어야 합니다.
+      </p>
+    </div>
+  </details>
+
+  <!-- ④ 단계별 [사용 개념 + 핵심 해설] -->
+  <details class="acc">
+    <summary>
+      <span class="acc-title"><span class="pill purple">해설</span> 단계별 사용 개념 + 핵심 해설</span>
+      <span class="chev">▼</span>
+    </summary>
+    <div class="acc-body">
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">1단계</span>
+          <span class="step-concept">연속성과 사잇값 정리 · 극한 거동</span>
+        </div>
+        <p>$h(x)$는 실수 전체에서 연속이고, $f(x) = x^2 - 2x$와 최고차항의 계수가 $1$인 삼차함수 $g(x)$ 모두 $x \to +\infty$일 때 $+\infty$로 발산합니다. 따라서 충분히 큰 $x$에서 $h(x) > 0$입니다.</p>
+        <p>만약 $h(a) < 0$인 점 $a$가 존재한다면, $h(x)$는 $a$의 양쪽 또는 한쪽에서 $x$축을 가로질러 부호가 바뀌게 됩니다. 연속성 때문에 어떤 열린구간 $(c, d)$의 모든 $k$에 대해 $h(k)h(k+2) < 0$이 성립해 해가 무한 개가 되므로 모순입니다. 결국 <strong>모든 실수 $x$에 대하여 $h(x) \ge 0$</strong>입니다.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">2단계</span>
+          <span class="step-concept">부등식 해석 · 집합의 원소 개수</span>
+        </div>
+        <p>모든 실수에서 $h(x) \ge 0$이므로 $h(k)h(k+2) \le 0$은 다음과 동치입니다.</p>
+        <p>$$h(k) = 0 \quad \text{또는} \quad h(k+2) = 0$$</p>
+        <p>$h(x) = 0$의 서로 다른 실근을 $r_1 < r_2 < \cdots < r_m$이라 두면, 조건을 만족하는 $k$의 집합은 $\{r_i\} \cup \{r_i - 2\}$입니다. 원소의 개수가 정확히 $3$이려면 <strong>$m = 2$이고 두 실근의 차가 정확히 $2$</strong>여야 합니다. 즉 영점을 $\alpha, \alpha + 2$라 두면 해집합은 $\{\alpha - 2, \alpha, \alpha + 2\}$가 됩니다.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">3단계</span>
+          <span class="step-concept">구간별 함수 선택 · 연속성</span>
+        </div>
+        <p>$f(x) = x(x - 2)$는 열린구간 $(0, 2)$에서 음수($f(x) < 0$)이므로, $h(x) \ge 0$을 만족하려면 <strong>$(0, 2)$에서 반드시 $h(x) = g(x)$</strong>여야 합니다. 반대로 $x \to -\infty$일 때는 $g(x) \to -\infty$이므로 충분히 작은 $x$에서 <strong>$h(x) = f(x)$</strong>여야 합니다.</p>
+        <p>또한 $f(x)$의 영점이 $x = 0, 2$(간격 $2$)이므로, 연속성과 $h(x) \ge 0$을 함께 만족시키려면 $h$의 두 영점이 <strong>$x = 0$과 $x = 2$</strong>이고, $g(0) = g(2) = 0$이어야 합니다. 따라서</p>
+        <p>$$g(x) = x(x - 2)(x - r)$$</p>
+        <p>로 놓을 수 있으며, $(0, 2)$에서 $g(x) \ge 0$이 되어야 하므로 <strong>$r \ge 2$</strong>가 필요합니다. (왜냐하면 $(0, 2)$에서 $x > 0$, $x - 2 < 0$이므로 $x - r \le 0$이어야 합니다.)</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">4단계</span>
+          <span class="step-concept">정적분 계산 · 교점에서의 전환</span>
+        </div>
+        <p>$r \ge 2$일 때 구간 $[-3, 0)$에서는 $g(x) < 0$이므로 $h(x) = f(x)$이고, $[0, 2]$에서는 $h(x) = g(x)$입니다. 따라서</p>
+        <p>$$\int_{-3}^{0} (x^2 - 2x)\,dx = \left[\frac{x^3}{3} - x^2\right]_{-3}^{0} = 0 - (-9 - 9) = 18$$</p>
+        <p>$$\int_{0}^{2} x(x - 2)(x - r)\,dx = \int_{0}^{2} \bigl(x^3 - (r+2)x^2 + 2rx\bigr)\,dx = 4 - \frac{8}{3}(r+2) + 4r = \frac{4r - 4}{3}$$</p>
+        <p>두 값을 더하면 $18 + \dfrac{4r - 4}{3} = \dfrac{4r + 50}{3} = 26$이므로 $4r = 28$, 즉 <strong>$r = 7$</strong>이 유일하게 결정됩니다.</p>
+        <p>이제 $g(x) = x(x - 2)(x - 7)$과 $f(x) = x(x - 2)$의 교점을 구하면 $x(x - 2)(x - 8) = 0$이므로 <strong>$x = 0, 2, 8$</strong>입니다. 구간 $[2, 7)$에서는 $g(x) < 0$이므로 $h(x) = f(x)$이고, 연속성 때문에 $[2, 8]$ 전체에서 $h(x) = f(x)$입니다. 마지막으로 $x = 8$에서 $f(10) = 80$, $g(10) = 240$이므로 $h(10) > 80$ 조건에 의해 <strong>$x \ge 8$에서는 $h(x) = g(x)$</strong>로 전환됩니다.</p>
+        <p>$$h(x) = \begin{cases} f(x) & (x \le 0) \\ g(x) & (0 < x < 2) \\ f(x) & (2 \le x \le 8) \\ g(x) & (x > 8) \end{cases}$$</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- ⑤ 자주 빠지는 함정 & 오답 포인트 -->
+  <details class="acc">
+    <summary>
+      <span class="acc-title"><span class="pill amber">주의</span> 자주 빠지는 함정 & 오답 포인트</span>
+      <span class="chev">▼</span>
+    </summary>
+    <div class="acc-body">
+      <ul class="trap-list">
+        <li><strong>$r = 2$로 성급히 단정하는 함정:</strong> $g(0)=g(2)=0$이고 $(0, 2)$에서 $g(x) \ge 0$이라는 조건만 보고 $g(x) = x(x-2)^2$으로 고정해 버리는 실수가 잦습니다. 실제로는 $r > 2$인 모든 경우에도 $(0, 2)$에서 $g(x) > 0$이므로 정적분 조건으로 $r = 7$을 찾아야 합니다.</li>
+        <li><strong>교점 $x = 7$과 $x = 8$의 혼동:</strong> $g(x)$가 다시 양수가 되는 지점은 $x = 7$이지만, 그 지점에서 $f(7) = 35 \ne g(7) = 0$이므로 $h(x)$는 $x = 7$에서 갈아탈 수 없습니다. 반드시 두 곡선이 실제로 만나는 <strong>$x = 8$</strong>에서만 연속으로 전환됩니다.</li>
+        <li><strong>$h(10) > 80$ 조건의 역할 간과:</strong> $f(10) = 10^2 - 20 = 80$은 조건의 경계값과 정확히 일치합니다. 만약 $x \ge 8$에서 $f(x)$를 그대로 선택하면 $h(10) = 80$이 되어 조건 $h(10) > 80$을 만족하지 못합니다.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ⑥ 최종 정답 및 수업·자습 활용 팁 -->
+  <details class="acc">
+    <summary>
+      <span class="acc-title"><span class="pill green">정답</span> 최종 정답 및 수업·자습 활용 팁</span>
+      <span class="chev">▼</span>
+    </summary>
+    <div class="acc-body">
+      <div class="answer-banner">
+        <div>
+          <div style="font-size:12px; color:#0f766e; font-weight:700;">최종 정답</div>
+          <div style="font-size:14px; color:#334155; margin-top:4px;">
+            $h(1) = g(1) = 1(-1)(-6) = 6$, &nbsp;
+            $h(6) = f(6) = 36 - 12 = 24$, &nbsp;
+            $h(9) = g(9) = 9(7)(2) = 126$
+          </div>
+        </div>
+        <div class="ans-val">156</div>
+      </div>
+      <ul class="tip-list">
+        <li><strong>도입 질문으로 활용:</strong> 수업에서 곧바로 식을 세우기보다 “$h(k)h(k+2) \le 0$의 해가 3개라는 말에서 $h$의 그래프가 $x$축을 뚫고 내려갈 수 있을까?”를 먼저 묻고, 반례 스케치를 통해 $h(x) \ge 0$을 학생 스스로 도출하게 하면 반응이 좋습니다.</li>
+        <li><strong>정적분 감각 훈련:</strong> $r$이 커질수록 $(0, 2)$ 위의 $g(x)$가 위로 부풀며 $\int_{-3}^{2} h(x)\,dx$가 선형적으로 증가한다는 점을 아래 탐색실 슬라이더로 보여주면 대수식과 기하적 넓이가 한 번에 연결됩니다.</li>
+        <li><strong>확장 발문:</strong> 조건 (나)의 $k+2$를 $k+3$으로 바꾸면 어떤 영점 간격이 필요한지, 혹은 $h(10) > 80$ 대신 $h(10) = 80$이면 답이 어떻게 달라지는지 변형 문제로 이어 가기 좋습니다.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ⑦ 인터랙티브 그래프·도형 탐색실 (맨 마지막) -->
+  <section class="card lab-card">
+    <div class="lab-header">
+      <div>
+        <div class="section-label" style="margin-bottom:6px;">인터랙티브 탐색실</div>
+        <h2>구간별 연속함수 $h(x)$와 매개변수 $r$, 조건 (나) 탐색기</h2>
+        <p>$r$ 슬라이더로 $g(x) = x(x-2)(x-r)$의 모양과 정적분 값을 바꾸고, $k$ 슬라이더로 $(k,\,k+2)$에서의 부호를 확인해 보세요.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="toggle-btn active" data-layer="all">전체 보기</button>
+      <button type="button" class="toggle-btn" data-layer="h">h(x) 강조</button>
+      <button type="button" class="toggle-btn" data-layer="fg">f(x)·g(x) 비교</button>
+      <button type="button" class="toggle-btn secondary active" data-range="full">전체 구간 [-3, 9.5]</button>
+      <button type="button" class="toggle-btn secondary" data-range="int">적분 구간 [-3, 2]</button>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="graph" width="760" height="400"></canvas>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:#1d4ed8;"></i>$h(x)$ (연속 합성함수)</span>
+      <span><i style="background:#94a3b8;"></i>$f(x) = x^2 - 2x$</span>
+      <span><i style="background:#d97706;"></i>$g(x) = x(x-2)(x-r)$</span>
+      <span><i style="background:#0f766e;"></i>적분 영역 $\int_{-3}^{2} h(x)\,dx$</span>
+      <span><i style="background:#7c3aed;"></i>확인 점 $k,\,k+2$</span>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-box">
+        <div class="ctrl-top">
+          <span>$g(x)$의 세 번째 근 $r$</span>
+          <span class="val" id="rVal">r = 7.0 (정답 조건!)</span>
+        </div>
+        <input id="rSlider" type="range" min="2" max="9" step="0.5" value="7" />
+      </div>
+      <div class="ctrl-box">
+        <div class="ctrl-top">
+          <span>조건 (나) 점검 위치 $k$</span>
+          <span class="val" id="kVal">k = 0.0 (k+2 = 2.0)</span>
+        </div>
+        <input id="kSlider" type="range" min="-3" max="4" step="0.5" value="0" />
+      </div>
+    </div>
+
+    <div class="readout-grid">
+      <div class="readout ok" id="intBox">
+        <span>$\int_{-3}^{2} h(x)\,dx$ (목표: 26)</span>
+        <strong id="intOut">26.00</strong>
+      </div>
+      <div class="readout">
+        <span>세 번째 교점 $x = r + 1$</span>
+        <strong id="crossOut">x = 8.0</strong>
+      </div>
+      <div class="readout">
+        <span>$h(10)$ 값 비교 ($f(10)=80$)</span>
+        <strong id="h10Out">g(10) = 240</strong>
+      </div>
+      <div class="readout" id="condBox">
+        <span>$h(k)\cdot h(k+2)$ 부호</span>
+        <strong id="condOut">0 (성립)</strong>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  const canvas = document.getElementById('graph');
+  const ctx = canvas.getContext('2d');
+  const rSlider = document.getElementById('rSlider');
+  const kSlider = document.getElementById('kSlider');
+  const rVal = document.getElementById('rVal');
+  const kVal = document.getElementById('kVal');
+  const intOut = document.getElementById('intOut');
+  const intBox = document.getElementById('intBox');
+  const crossOut = document.getElementById('crossOut');
+  const h10Out = document.getElementById('h10Out');
+  const condOut = document.getElementById('condOut');
+  const condBox = document.getElementById('condBox');
+
+  let layerMode = 'all';
+  let rangeMode = 'full';
+
+  function f(x) { return x * x - 2 * x; }
+  function g(x, r) { return x * (x - 2) * (x - r); }
+  function h(x, r) {
+    if (x <= 0) return f(x);
+    if (x <= 2) return g(x, r);
+    if (x <= r + 1) return f(x);
+    return g(x, r);
+  }
+
+  function setupBtns() {
+    document.querySelectorAll('[data-layer]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-layer]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        layerMode = btn.dataset.layer;
+        draw();
+      });
+    });
+    document.querySelectorAll('[data-range]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        rangeMode = btn.dataset.range;
+        draw();
+      });
+    });
+  }
+
+  function draw() {
+    const r = parseFloat(rSlider.value);
+    const k = parseFloat(kSlider.value);
+    const cross = r + 1;
+    const intVal = (4 * r + 50) / 3;
+    const g10 = g(10, r);
+    const hk = h(k, r);
+    const hk2 = h(k + 2, r);
+    const prod = hk * hk2;
+
+    rVal.textContent = Math.abs(r - 7) < 1e-6 ? `r = ${r.toFixed(1)} (정답 조건!)` : `r = ${r.toFixed(1)}`;
+    kVal.textContent = `k = ${k.toFixed(1)} (k+2 = ${(k + 2).toFixed(1)})`;
+    intOut.textContent = intVal.toFixed(2);
+    intBox.classList.toggle('ok', Math.abs(intVal - 26) < 1e-6);
+    crossOut.textContent = `x = ${cross.toFixed(1)}`;
+    h10Out.textContent = `g(10) = ${g10.toFixed(0)}`;
+    if (Math.abs(prod) < 1e-6) {
+      condOut.textContent = `0 (성립)`;
+      condBox.classList.add('ok');
+    } else {
+      condOut.textContent = `${prod.toFixed(1)} (> 0)`;
+      condBox.classList.remove('ok');
+    }
+
+    const W = canvas.width;
+    const H = canvas.height;
+    const pad = { l: 48, r: 22, t: 24, b: 36 };
+    const xMin = rangeMode === 'int' ? -3.4 : -3.4;
+    const xMax = rangeMode === 'int' ? 2.6 : 9.6;
+    const yMin = rangeMode === 'int' ? -4 : -18;
+    const yMax = rangeMode === 'int' ? 18 : 95;
+
+    const tx = x => pad.l + ((x - xMin) / (xMax - xMin)) * (W - pad.l - pad.r);
+    const ty = y => H - pad.b - ((y - yMin) / (yMax - yMin)) * (H - pad.t - pad.b);
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    // Grid
+    ctx.strokeStyle = '#eef2f6';
+    ctx.lineWidth = 1;
+    const xStep = 1;
+    for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x += xStep) {
+      ctx.beginPath(); ctx.moveTo(tx(x), pad.t); ctx.lineTo(tx(x), H - pad.b); ctx.stroke();
+    }
+    const yStep = rangeMode === 'int' ? 5 : 20;
+    for (let y = Math.ceil(yMin / yStep) * yStep; y <= yMax; y += yStep) {
+      ctx.beginPath(); ctx.moveTo(pad.l, ty(y)); ctx.lineTo(W - pad.r, ty(y)); ctx.stroke();
+    }
+
+    // Clip plot area
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(pad.l, pad.t, W - pad.l - pad.r, H - pad.t - pad.b);
+    ctx.clip();
+
+    // Shaded integral [-3, 2]
+    ctx.beginPath();
+    ctx.moveTo(tx(-3), ty(0));
+    const steps = 220;
+    for (let i = 0; i <= steps; i++) {
+      const x = -3 + (5 * i) / steps;
+      ctx.lineTo(tx(x), ty(h(x, r)));
+    }
+    ctx.lineTo(tx(2), ty(0));
+    ctx.closePath();
+    ctx.fillStyle = Math.abs(r - 7) < 1e-6 ? 'rgba(15, 118, 110, 0.16)' : 'rgba(29, 78, 216, 0.10)';
+    ctx.fill();
+
+    // Axes
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(pad.l, ty(0)); ctx.lineTo(W - pad.r, ty(0)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(tx(0), pad.t); ctx.lineTo(tx(0), H - pad.b); ctx.stroke();
+
+    function plotCurve(fn, color, width, dash = []) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.setLineDash(dash);
+      ctx.beginPath();
+      const N = 420;
+      for (let i = 0; i <= N; i++) {
+        const x = xMin + ((xMax - xMin) * i) / N;
+        const y = fn(x);
+        if (i === 0) ctx.moveTo(tx(x), ty(y));
+        else ctx.lineTo(tx(x), ty(y));
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    if (layerMode === 'all' || layerMode === 'fg') {
+      plotCurve(x => f(x), layerMode === 'fg' ? '#475569' : '#94a3b8', layerMode === 'fg' ? 2.4 : 1.7, [6, 5]);
+      plotCurve(x => g(x, r), '#d97706', layerMode === 'fg' ? 2.4 : 1.8, [4, 4]);
+    }
+    if (layerMode === 'all' || layerMode === 'h') {
+      plotCurve(x => h(x, r), '#1d4ed8', layerMode === 'h' ? 3.8 : 3.2);
+    }
+
+    // Highlight key intersection points
+    const keyPts = [
+      { x: 0, y: 0, c: '#1d4ed8', label: '(0, 0)' },
+      { x: 2, y: 0, c: '#1d4ed8', label: '(2, 0)' },
+    ];
+    if (rangeMode === 'full') {
+      keyPts.push({ x: r, y: 0, c: '#d97706', label: `r=${r.toFixed(1)}` });
+      if (cross <= xMax) keyPts.push({ x: cross, y: f(cross), c: '#0f766e', label: `교점 x=${cross.toFixed(1)}` });
+    }
+    keyPts.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(tx(p.x), ty(p.y), 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = p.c;
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = p.c;
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(p.label, tx(p.x) + 6, ty(p.y) - 8);
+    });
+
+    // Draw k and k+2 markers
+    [k, k + 2].forEach((xv, idx) => {
+      if (xv < xMin || xv > xMax) return;
+      const yv = h(xv, r);
+      ctx.save();
+      ctx.strokeStyle = 'rgba(124, 58, 237, 0.5)';
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(tx(xv), ty(0)); ctx.lineTo(tx(xv), ty(yv)); ctx.stroke();
+      ctx.restore();
+      ctx.beginPath();
+      ctx.arc(tx(xv), ty(yv), 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = Math.abs(yv) < 1e-6 ? '#0f766e' : '#7c3aed';
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+      ctx.fillStyle = '#5b21b6';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(idx === 0 ? 'k' : 'k+2', tx(xv) - 6, ty(0) + 16);
+    });
+
+    ctx.restore();
+
+    // Axis ticks
+    ctx.fillStyle = '#475569';
+    ctx.font = '11px sans-serif';
+    ctx.textAlign = 'center';
+    for (let x = Math.ceil(xMin); x <= Math.floor(xMax); x += 1) {
+      if (x === 0) continue;
+      ctx.fillText(String(x), tx(x), H - pad.b + 16);
+    }
+    ctx.textAlign = 'right';
+    for (let y = Math.ceil(yMin / yStep) * yStep; y <= yMax; y += yStep) {
+      ctx.fillText(String(y), pad.l - 8, ty(y) + 4);
+    }
+    ctx.textAlign = 'left';
+  }
+
+  rSlider.addEventListener('input', draw);
+  kSlider.addEventListener('input', draw);
+  setupBtns();
+  draw();
+})();
+</script>
+</body>
+</html>
