@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2027학년도 6월 모의평가 수학 공통 21번 풀이</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});"></script>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --ink: #182033;
+    --muted: #5a657c;
+    --line: #e2e8f0;
+    --accent: #1d4ed8;
+    --accent-soft: #eff6ff;
+    --accent-border: #bfdbfe;
+    --green: #0f766e;
+    --green-soft: #f0fdfa;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --purple: #6d28d9;
+    --purple-soft: #f5f3ff;
+    --shadow: 0 10px 28px rgba(24, 32, 51, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 16px 56px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+    line-height: 1.72;
+  }
+  .container {
+    max-width: 840px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .hero {
+    padding: 24px 26px;
+    background: linear-gradient(135deg, #172554 0%, #1e40af 58%, #3730a3 100%);
+    color: #fff;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+  }
+  .badge.accent {
+    background: #fde68a;
+    color: #78350f;
+    border-color: #fcd34d;
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    line-height: 1.38;
+    letter-spacing: -0.02em;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    font-size: 13px;
+  }
+  .meta-item span {
+    display: block;
+    font-size: 11px;
+    color: rgba(255,255,255,0.74);
+    margin-bottom: 2px;
+  }
+  .meta-item strong { font-weight: 600; color: #fff; }
+  .links-bar {
+    padding: 12px 24px;
+    background: #f8fafc;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .links-bar strong { color: var(--ink); font-size: 12px; }
+  .links-bar a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .links-bar a:hover { text-decoration: underline; }
+
+  .problem-card { padding: 26px; }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .problem-box {
+    background: #fcfdff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 20px 22px;
+    font-size: 16px;
+    line-height: 1.85;
+  }
+  .problem-box .score {
+    float: right;
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .note-caption {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  details.acc {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.acc summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 15.5px;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  details.acc summary::-webkit-details-marker { display: none; }
+  details.acc summary:hover { background: #f8fafc; }
+  .acc-title { display: flex; align-items: center; gap: 10px; }
+  .pill {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .pill.blue { background: var(--accent-soft); color: var(--accent); }
+  .pill.purple { background: var(--purple-soft); color: var(--purple); }
+  .pill.amber { background: var(--amber-soft); color: var(--amber); }
+  .pill.green { background: var(--green-soft); color: var(--green); }
+  .chev { font-size: 12px; color: var(--muted); transition: transform 0.2s ease; }
+  details.acc[open] .chev { transform: rotate(180deg); }
+  .acc-body {
+    padding: 0 22px 22px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+  }
+  .clue-quote {
+    margin: 16px 0 0;
+    padding: 14px 16px;
+    background: var(--accent-soft);
+    border-radius: 12px;
+    border: 1px solid var(--accent-border);
+    font-weight: 600;
+    color: #1e3a8a;
+  }
+  .step {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fcfdff;
+  }
+  .step-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .step-num {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--accent);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .step-concept {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--purple);
+    background: var(--purple-soft);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .step p { margin: 6px 0; }
+  .trap-list { margin: 14px 0 0; padding-left: 18px; }
+  .trap-list li { margin-bottom: 10px; }
+  .trap-list li strong { color: var(--amber); }
+  .answer-banner {
+    margin: 16px 0 14px;
+    padding: 16px 18px;
+    background: var(--green-soft);
+    border: 1.5px solid #99f6e4;
+    border-radius: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .answer-banner .ans-val { font-size: 28px; font-weight: 800; color: var(--green); }
+  .tip-list { margin: 8px 0 0; padding-left: 18px; color: #334155; }
+  .tip-list li { margin-bottom: 8px; }
+
+  .lab-card { padding: 24px 26px; }
+  .lab-header h2 { margin: 6px 0 4px; font-size: 18px; letter-spacing: -0.02em; }
+  .lab-header p { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .toggle-btn {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .toggle-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .plots-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 12px;
+  }
+  .canvas-wrap {
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 10px;
+  }
+  .canvas-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #334155;
+    margin: 0 0 6px 4px;
+  }
+  canvas { width: 100%; height: auto; display: block; border-radius: 8px; }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .ctrl-box {
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .ctrl-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .ctrl-top .val { color: var(--accent); font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .readout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .readout {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+  }
+  .readout.ok { background: var(--green-soft); border-color: #99f6e4; }
+  .readout.warn { background: var(--amber-soft); border-color: #fde68a; }
+  .readout span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+  .readout strong { font-size: 14px; font-variant-numeric: tabular-nums; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend i {
+    display: inline-block;
+    width: 14px;
+    height: 3.5px;
+    border-radius: 99px;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ① 상단 출제 정보 카드 -->
+  <section class="card">
+    <div class="hero">
+      <div class="badges">
+        <span class="badge accent">한국교육과정평가원 6월 모의평가</span>
+        <span class="badge">2026년 6월 4일 시행 · 2027학년도</span>
+        <span class="badge">공통 21번 · 단답형</span>
+      </div>
+      <h1>2027학년도 대학수학능력시험 6월 모의평가 수학 공통 21번</h1>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span>출제 기관</span>
+          <strong>한국교육과정평가원</strong>
+        </div>
+        <div class="meta-item">
+          <span>단원 · 핵심 유형</span>
+          <strong>미분 · 합성함수의 연속성 추론</strong>
+        </div>
+        <div class="meta-item">
+          <span>배점 · 체감 난이도</span>
+          <strong>4점 · 전국 정답률 11.9% (EBSi)</strong>
+        </div>
+        <div class="meta-item">
+          <span>검증 상태</span>
+          <strong>문항·수식·정답 검증 완료 (11)</strong>
+        </div>
+      </div>
+    </div>
+    <div class="links-bar">
+      <strong>참고 출처</strong>
+      <a href="https://mathdojang.com/problems/c34a0eb3-cb61-4d07-b411-315f11450a0a" target="_blank" rel="noopener">수학도장 문항 페이지</a>
+      <a href="https://files-scs.pstatic.net/2026/06/04/i3c587dqjJ/2027%ED%95%99%EB%85%84%EB%8F%84%206%EC%9B%94%20%EB%AA%A8%EC%9D%98%ED%8F%89%EA%B0%80%20%EC%88%98%ED%95%99%20%EA%B3%B5%ED%86%B5%20%ED%95%B4%EC%84%A4%EC%A7%80.pdf" target="_blank" rel="noopener">공통 해설지(PDF)</a>
+      <a href="https://www.youtube.com/watch?v=x1dfDNKyXEY" target="_blank" rel="noopener">치파고수학 해설</a>
+      <a href="https://www.youtube.com/shorts/8js1AnrpvCo" target="_blank" rel="noopener">1분 풀이(YouTube Shorts)</a>
+    </div>
+  </section>
+
+  <!-- ② 출제 문제 -->
+  <section class="card problem-card">
+    <div class="section-label">출제 문제</div>
+    <div class="problem-box">
+      <p style="margin:0 0 8px;">
+        최고차항의 계수가 $1$인 삼차함수 $f(x)$가 있다. 실수 $t$에 대하여
+      </p>
+      <p style="margin:12px 0; text-align:center;">
+        $$f(\alpha) = f'(t) - 4t^2 + 4$$
+      </p>
+      <p style="margin:8px 0 0;">
+        를 만족시키는 실수 $\alpha$의 최댓값을 $g(t)$라 하자. 함수 $g(t)$가 $t = 3$에서만 불연속이고 $g(3) = 1$일 때, $f(2)$의 값을 구하시오. <span class="score">[4점]</span>
+      </p>
+    </div>
+    <p class="note-caption">※ 저작권 부담을 줄이기 위해 시험지 원문 이미지 대신 텍스트로 정리했으며, 아래 시각 자료와 해설은 직접 작성했습니다.</p>
+  </section>
+
+  <!-- ③ 출발 실마리 -->
+  <details class="acc">
+    <summary>
+      <span class="acc-title"><span class="pill blue">STEP 0</span> 출발 실마리 — 문제를 여는 첫 생각</span>
+      <span class="chev">▼</span>
+    </summary>
+    <div class="acc-body">
+      <div class="clue-quote">
+        우변 $k(t) = f'(t) - 4t^2 + 4$를 하나의 <strong>가로선 높이</strong>로 보고, $y = k(t)$와 삼차함수 $y = f(x)$의 교점 중 <strong>가장 오른쪽 좌표</strong> $M(y)$가 언제 끊기는지 분리해서 관찰합니다.
+      </div>
+      <p style="margin-top:12px;">
+        $f'(t)$가 최고차항 계수 $3$인 이차함수이므로 $k(t)$는 최고차항 계수가 $-1$인 <strong>위로 볼록한 이차함수</strong>입니다. $k(t)$의 꼭짓점이 정확히 $M(y)$의 유일한 불연속 높이(극솟값)에 <strong>접할 때</strong>만 $g(t) = M(k(t))$가 한 점에서만 불연속이 됩니다.
+      </p>
+    </div>
+  </details>
+
+  <!-- ④ 단계별 [사용 개념 + 핵심 해설] -->
+  <details class="acc">
+    <summary>
+      <span class="acc-title"><span class="pill purple">해설</span> 단계별 사용 개념 + 핵심 해설</span>
+      <span class="chev">▼</span>
+    </summary>
+    <div class="acc-body">
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">1단계</span>
+          <span class="step-concept">합성 구조 분리 · 삼차함수 개형</span>
+        </div>
+        <p>$k(t) = f'(t) - 4t^2 + 4$라 두고, 방정식 $f(\alpha) = y$의 가장 큰 실근을 $M(y)$라 하면 $g(t) = M(k(t))$입니다.</p>
+        <p>만약 최고차항의 계수가 $1$인 삼차함수 $f(x)$가 극값을 갖지 않으면($f'(x) \ge 0$), $f$는 일대일대응이므로 $M(y) = f^{-1}(y)$가 실수 전체에서 연속이 되고, 연속함수 $k(t)$와의 합성함수 $g(t)$도 불연속점을 가질 수 없습니다. 따라서 $f(x)$는 극댓값 $f(p)$와 극솟값 $f(q)$($p < q$, $f(q) < f(p)$)를 모두 갖습니다.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">2단계</span>
+          <span class="step-concept">수평선 교점의 최대 좌표 · 불연속점 판정</span>
+        </div>
+        <p>삼차함수 $y = f(x)$ 위에서 수평선 $y$를 아래에서 위로 올려 보며 가장 오른쪽 교점 $M(y)$를 추적합니다.</p>
+        <p>· <strong>극댓값 $y = f(p)$:</strong> 교점이 $x = p$와 더 오른쪽의 한 점 $r(r > q)$ 두 개이므로 $M(f(p)) = r$입니다. 위·아래에서 $f(p)$로 다가가도 모두 $r$로 수렴하므로 <strong>연속</strong>입니다.</p>
+        <p>· <strong>극솟값 $y = f(q)$:</strong> $y > f(q)$에서는 가장 오른쪽 교점이 $q$보다 오른쪽에 있어 $y \to f(q)^+$일 때 $M(y) \to q$이지만, $y < f(q)$에서는 $q$ 부근의 교점이 사라져 왼쪽 교점 $s(s < p)$로 <strong>갑자기 점프</strong>합니다. 따라서 $M(y)$는 <strong>오직 $y = f(q)$에서만 불연속</strong>입니다.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">3단계</span>
+          <span class="step-concept">이차함수의 대칭축 · 접하는 조건</span>
+        </div>
+        <p>$f(x) = x^3 + ax^2 + bx + c$라 하면 $f'(t) = 3t^2 + 2at + b$이므로</p>
+        <p>$$k(t) = (3t^2 + 2at + b) - 4t^2 + 4 = -t^2 + 2at + b + 4 = -(t - a)^2 + (a^2 + b + 4)$$</p>
+        <p>는 대칭축이 $t = a$인 위로 볼록한 이차함수입니다. $g(t) = M(k(t))$가 불연속이 되려면 $k(t)$가 $f(q)$에 도달해야 하는데, 최댓값이 $f(q)$보다 크면 $k(t) = f(q)$의 실근이 $2$개가 되어 불연속점이 $2$개 생깁니다. 따라서 <strong>$k(t)$는 $t = 3$에서 직선 $y = f(q)$에 접해야 합니다.</strong></p>
+        <p>즉 <strong>$a = 3$</strong>, <strong>$k(3) = f(q)$</strong>, 그리고 <strong>$g(3) = M(k(3)) = M(f(q)) = q = 1$</strong>입니다.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">4단계</span>
+          <span class="step-concept">미정계수 확정 및 함숫값 계산</span>
+        </div>
+        <p>$q = 1$에서 극솟값을 가지므로 $f'(1) = 0$입니다. $f'(x) = 3x^2 + 6x + b$에서</p>
+        <p>$$f'(1) = 3 + 6 + b = 0 \implies b = -9$$</p>
+        <p>실제로 $f'(x) = 3(x + 3)(x - 1)$이므로 $x = 1$에서 극소($f''(1) = 12 > 0$), $x = -3$에서 극대임이 확인됩니다. 이제 $k(3) = f(1)$을 대입하면</p>
+        <p>$$k(3) = -9 + 18 - 9 + 4 = 4, \qquad f(1) = 1 + 3 - 9 + c = c - 5$$</p>
+        <p>이므로 $c - 5 = 4 \implies \mathbf{c = 9}$입니다. 따라서</p>
+        <p>$$f(x) = x^3 + 3x^2 - 9x + 9, \qquad f(2) = 8 + 12 - 18 + 9 = \mathbf{11}$$</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- ⑤ 자주 빠지는 함정 & 오답 포인트 -->
+  <details class="acc">
+    <summary>
+      <span class="acc-title"><span class="pill amber">주의</span> 자주 빠지는 함정 & 오답 포인트</span>
+      <span class="chev">▼</span>
+    </summary>
+    <div class="acc-body">
+      <ul class="trap-list">
+        <li><strong>극댓값과 극솟값 혼동:</strong> “$\alpha$의 최댓값”을 구하므로 극댓값에서 끊긴다고 착각하기 쉽습니다. 실제로는 극댓값 높이에서 가장 오른쪽 교점이 매끄럽게 이어지고, <strong>극솟값 $f(q)$</strong>에서만 오른쪽 두 교점이 사라지며 왼쪽으로 건너뛰므로 불연속이 발생합니다.</li>
+        <li><strong>제거가능 불연속의 직관적 이해:</strong> $t = 3$ 좌우에서 모두 $k(t) < 4$이므로 좌극한과 우극한은 모두 $f(x) = 4$의 작은 실근인 $-5$로 같습니다. 오직 $t = 3$일 때만 함숫값이 $g(3) = 1$로 튀어 오르는 <strong>한 점 불연속</strong>입니다.</li>
+        <li><strong>$k(3) = f(1)$ vs. $f(3)$ 혼동:</strong> $g(3) = 1$은 “$t = 3$일 때 방정식의 최대 근 $\alpha$가 $1$”이라는 뜻이므로 $f(1) = k(3)$을 세워야 합니다. $f(3) = k(3)$으로 식을 잘못 세우면 상수항 $c$가 틀립니다.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ⑥ 최종 정답 및 수업·자습 활용 팁 -->
+  <details class="acc">
+    <summary>
+      <span class="acc-title"><span class="pill green">정답</span> 최종 정답 및 수업·자습 활용 팁</span>
+      <span class="chev">▼</span>
+    </summary>
+    <div class="acc-body">
+      <div class="answer-banner">
+        <div>
+          <div style="font-size:12px; color:#0f766e; font-weight:700;">최종 정답</div>
+          <div style="font-size:14px; color:#334155; margin-top:4px;">
+            $f(x) = x^3 + 3x^2 - 9x + 9$, &nbsp; $f(x) - 4 = (x - 1)^2(x + 5)$, &nbsp; $f(2) = 11$
+          </div>
+        </div>
+        <div class="ans-val">11</div>
+      </div>
+      <ul class="tip-list">
+        <li><strong>그래프 합성 수업에 최적:</strong> 아래 탐색실에서 $\Delta$ 슬라이더를 움직여 $k(t)$의 꼭짓점이 직선 $y = 4$보다 아래($\Delta < 0$), 접함($\Delta = 0$), 위($\Delta > 0$)일 때 불연속점 개수가 $0 \to 1 \to 2$로 바뀌는 장면을 보여 주면 직관적으로 각인됩니다.</li>
+        <li><strong>변형 출제 아이디어:</strong> “$\alpha$의 최댓값”을 “$\alpha$의 최솟값”으로 바꾸면 불연속 높이가 극댓값으로 옮겨 가고, $f(x)$를 사차함수로 확장하면 불연속 조건이 한층 풍부해집니다.</li>
+      </ul>
+    </div>
+  </details>
+
+  <!-- ⑦ 인터랙티브 그래프·도형 탐색실 (맨 마지막) -->
+  <section class="card lab-card">
+    <div class="lab-header">
+      <div class="section-label" style="margin-bottom:6px;">인터랙티브 탐색실</div>
+      <h2>삼차함수 $f(x)$와 이동하는 수평선 $y = k(t)$ 탐색기</h2>
+      <p>$t$ 슬라이더로 수평선 높이를 조절해 가장 오른쪽 교점 $\alpha = g(t)$를 확인하고, $\Delta$ 슬라이더로 $k(t)$를 위아래로 옮겨 불연속점 개수가 어떻게 바뀌는지 실험해 보세요.</p>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="toggle-btn active" id="btnSnap3">불연속 순간 (t = 3, Δ = 0)</button>
+      <button type="button" class="toggle-btn" id="btnNear3">t = 2.8 (직전, α ≈ −5)</button>
+      <button type="button" class="toggle-btn" id="btnTwo">불연속 2개 체험 (Δ = +4)</button>
+    </div>
+
+    <div class="plots-grid">
+      <div class="canvas-wrap">
+        <div class="canvas-title">① $y = f(x)$와 수평선 $y = k(t)$의 최대 근 $g(t)$</div>
+        <canvas id="leftCanvas" width="380" height="300"></canvas>
+      </div>
+      <div class="canvas-wrap">
+        <div class="canvas-title">② $k(t) = -(t - 3)^2 + 4 + \Delta$와 임계선 $y = f(1) = 4$</div>
+        <canvas id="rightCanvas" width="380" height="300"></canvas>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i style="background:#1d4ed8;"></i>$f(x) = x^3 + 3x^2 - 9x + 9$</span>
+      <span><i style="background:#d97706;"></i>수평선 $y = k(t)$ / 이차함수 $k(t)$</span>
+      <span><i style="background:#7c3aed;"></i>최대 교점 $\alpha = g(t)$</span>
+      <span><i style="background:#0f766e;"></i>불연속 높이 $y = f(1) = 4$</span>
+    </div>
+
+    <div class="controls">
+      <div class="ctrl-box">
+        <div class="ctrl-top">
+          <span>입력값 $t$</span>
+          <span class="val" id="tVal">t = 3.0</span>
+        </div>
+        <input id="tSlider" type="range" min="0" max="6" step="0.1" value="3" />
+      </div>
+      <div class="ctrl-box">
+        <div class="ctrl-top">
+          <span>$k(t)$의 수직 이동 $\Delta$</span>
+          <span class="val" id="dVal">Δ = 0 (접함)</span>
+        </div>
+        <input id="dSlider" type="range" min="-4" max="6" step="1" value="0" />
+      </div>
+    </div>
+
+    <div class="readout-grid">
+      <div class="readout">
+        <span>현재 수평선 높이 $k(t)$</span>
+        <strong id="kOut">4.00</strong>
+      </div>
+      <div class="readout ok" id="gBox">
+        <span>최대 실근 $g(t)$</span>
+        <strong id="gOut">1.00</strong>
+      </div>
+      <div class="readout">
+        <span>$f(\alpha) = k(t)$ 실근 개수</span>
+        <strong id="rootCntOut">2개</strong>
+      </div>
+      <div class="readout ok" id="discBox">
+        <span>$g(t)$의 전체 불연속점 수</span>
+        <strong id="discOut">1개 (t = 3)</strong>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  const leftC = document.getElementById('leftCanvas');
+  const rightC = document.getElementById('rightCanvas');
+  const lCtx = leftC.getContext('2d');
+  const rCtx = rightC.getContext('2d');
+
+  const tSlider = document.getElementById('tSlider');
+  const dSlider = document.getElementById('dSlider');
+  const tVal = document.getElementById('tVal');
+  const dVal = document.getElementById('dVal');
+  const kOut = document.getElementById('kOut');
+  const gOut = document.getElementById('gOut');
+  const gBox = document.getElementById('gBox');
+  const rootCntOut = document.getElementById('rootCntOut');
+  const discOut = document.getElementById('discOut');
+  const discBox = document.getElementById('discBox');
+
+  function f(x) { return x * x * x + 3 * x * x - 9 * x + 9; }
+  function kFn(t, d) { return -(t - 3) * (t - 3) + 4 + d; }
+
+  // Find all real roots of f(x) - y = 0 numerically in [-8, 5]
+  function findRoots(y) {
+    if (Math.abs(y - 4) < 1e-6) return [-5, 1];
+    if (Math.abs(y - 36) < 1e-6) return [-3, 3];
+    const roots = [];
+    const xMin = -8, xMax = 5, N = 1200;
+    let prevX = xMin, prevV = f(xMin) - y;
+    for (let i = 1; i <= N; i++) {
+      const x = xMin + ((xMax - xMin) * i) / N;
+      const v = f(x) - y;
+      if (Math.abs(v) < 1e-9) {
+        roots.push(x);
+      } else if (prevV * v < 0) {
+        let a = prevX, b = x, va = prevV;
+        for (let iter = 0; iter < 30; iter++) {
+          const m = 0.5 * (a + b);
+          const vm = f(m) - y;
+          if (va * vm <= 0) b = m;
+          else { a = m; va = vm; }
+        }
+        roots.push(0.5 * (a + b));
+      }
+      prevX = x; prevV = v;
+    }
+    return roots.sort((a, b) => a - b);
+  }
+
+  function drawLeft(yVal, roots) {
+    const W = leftC.width, H = leftC.height;
+    const pad = { l: 38, r: 16, t: 18, b: 28 };
+    const xMin = -6.2, xMax = 4.2, yMin = -18, yMax = 44;
+    const tx = x => pad.l + ((x - xMin) / (xMax - xMin)) * (W - pad.l - pad.r);
+    const ty = y => H - pad.b - ((y - yMin) / (yMax - yMin)) * (H - pad.t - pad.b);
+
+    lCtx.clearRect(0, 0, W, H);
+    lCtx.fillStyle = '#fff';
+    lCtx.fillRect(0, 0, W, H);
+
+    lCtx.strokeStyle = '#eef2f6';
+    lCtx.lineWidth = 1;
+    for (let x = -6; x <= 4; x += 2) {
+      lCtx.beginPath(); lCtx.moveTo(tx(x), pad.t); lCtx.lineTo(tx(x), H - pad.b); lCtx.stroke();
+    }
+    for (let y = -10; y <= 40; y += 10) {
+      lCtx.beginPath(); lCtx.moveTo(pad.l, ty(y)); lCtx.lineTo(W - pad.r, ty(y)); lCtx.stroke();
+    }
+
+    // Axes
+    lCtx.strokeStyle = '#64748b';
+    lCtx.lineWidth = 1.2;
+    lCtx.beginPath(); lCtx.moveTo(pad.l, ty(0)); lCtx.lineTo(W - pad.r, ty(0)); lCtx.stroke();
+    lCtx.beginPath(); lCtx.moveTo(tx(0), pad.t); lCtx.lineTo(tx(0), H - pad.b); lCtx.stroke();
+
+    // Threshold y = 4
+    lCtx.save();
+    lCtx.strokeStyle = '#0f766e';
+    lCtx.setLineDash([4, 4]);
+    lCtx.lineWidth = 1.4;
+    lCtx.beginPath(); lCtx.moveTo(pad.l, ty(4)); lCtx.lineTo(W - pad.r, ty(4)); lCtx.stroke();
+    lCtx.restore();
+
+    // Clip cubic
+    lCtx.save();
+    lCtx.beginPath(); lCtx.rect(pad.l, pad.t, W - pad.l - pad.r, H - pad.t - pad.b); lCtx.clip();
+
+    // Cubic f(x)
+    lCtx.strokeStyle = '#1d4ed8';
+    lCtx.lineWidth = 2.6;
+    lCtx.beginPath();
+    for (let i = 0; i <= 300; i++) {
+      const x = xMin + ((xMax - xMin) * i) / 300;
+      const y = f(x);
+      if (i === 0) lCtx.moveTo(tx(x), ty(y));
+      else lCtx.lineTo(tx(x), ty(y));
+    }
+    lCtx.stroke();
+
+    // Horizontal line y = k(t)
+    lCtx.strokeStyle = '#d97706';
+    lCtx.lineWidth = 2;
+    lCtx.beginPath(); lCtx.moveTo(pad.l, ty(yVal)); lCtx.lineTo(W - pad.r, ty(yVal)); lCtx.stroke();
+
+    // Roots
+    const maxR = roots[roots.length - 1];
+    roots.forEach(rx => {
+      const isMax = Math.abs(rx - maxR) < 1e-6;
+      if (isMax) {
+        lCtx.save();
+        lCtx.strokeStyle = 'rgba(124, 58, 237, 0.55)';
+        lCtx.setLineDash([3, 3]);
+        lCtx.beginPath(); lCtx.moveTo(tx(rx), ty(yVal)); lCtx.lineTo(tx(rx), ty(0)); lCtx.stroke();
+        lCtx.restore();
+      }
+      lCtx.beginPath();
+      lCtx.arc(tx(rx), ty(yVal), isMax ? 6 : 4, 0, Math.PI * 2);
+      lCtx.fillStyle = isMax ? '#7c3aed' : '#94a3b8';
+      lCtx.fill();
+      lCtx.strokeStyle = '#fff';
+      lCtx.lineWidth = 1.5;
+      lCtx.stroke();
+    });
+
+    if (maxR !== undefined) {
+      lCtx.fillStyle = '#5b21b6';
+      lCtx.font = 'bold 11px sans-serif';
+      lCtx.fillText(`g(t)=${maxR.toFixed(2)}`, tx(maxR) + 7, ty(yVal) - 8);
+    }
+
+    // Label local min (1, 4)
+    lCtx.beginPath(); lCtx.arc(tx(1), ty(4), 3.5, 0, Math.PI * 2); lCtx.fillStyle = '#0f766e'; lCtx.fill();
+    lCtx.fillStyle = '#0f766e'; lCtx.font = 'bold 10.5px sans-serif';
+    lCtx.fillText('극소 (1,4)', tx(1) + 5, ty(4) + 14);
+
+    lCtx.restore();
+
+    // Ticks
+    lCtx.fillStyle = '#475569';
+    lCtx.font = '10.5px sans-serif';
+    lCtx.textAlign = 'center';
+    for (let x = -6; x <= 4; x += 2) {
+      if (x === 0) continue;
+      lCtx.fillText(String(x), tx(x), H - pad.b + 15);
+    }
+    lCtx.textAlign = 'right';
+    for (let y = -10; y <= 40; y += 10) {
+      lCtx.fillText(String(y), pad.l - 6, ty(y) + 4);
+    }
+    lCtx.textAlign = 'left';
+  }
+
+  function drawRight(t, d) {
+    const W = rightC.width, H = rightC.height;
+    const pad = { l: 38, r: 16, t: 18, b: 28 };
+    const tMin = -0.3, tMax = 6.3, yMin = -8, yMax = 14;
+    const tx = x => pad.l + ((x - tMin) / (tMax - tMin)) * (W - pad.l - pad.r);
+    const ty = y => H - pad.b - ((y - yMin) / (yMax - yMin)) * (H - pad.t - pad.b);
+
+    rCtx.clearRect(0, 0, W, H);
+    rCtx.fillStyle = '#fff';
+    rCtx.fillRect(0, 0, W, H);
+
+    rCtx.strokeStyle = '#eef2f6';
+    rCtx.lineWidth = 1;
+    for (let x = 0; x <= 6; x += 1) {
+      rCtx.beginPath(); rCtx.moveTo(tx(x), pad.t); rCtx.lineTo(tx(x), H - pad.b); rCtx.stroke();
+    }
+    for (let y = -5; y <= 10; y += 5) {
+      rCtx.beginPath(); rCtx.moveTo(pad.l, ty(y)); rCtx.lineTo(W - pad.r, ty(y)); rCtx.stroke();
+    }
+
+    // Axes
+    rCtx.strokeStyle = '#64748b';
+    rCtx.lineWidth = 1.2;
+    rCtx.beginPath(); rCtx.moveTo(pad.l, ty(0)); rCtx.lineTo(W - pad.r, ty(0)); rCtx.stroke();
+    rCtx.beginPath(); rCtx.moveTo(tx(0), pad.t); rCtx.lineTo(tx(0), H - pad.b); rCtx.stroke();
+
+    // Threshold y = 4
+    rCtx.save();
+    rCtx.strokeStyle = '#0f766e';
+    rCtx.setLineDash([4, 4]);
+    rCtx.lineWidth = 1.8;
+    rCtx.beginPath(); rCtx.moveTo(pad.l, ty(4)); rCtx.lineTo(W - pad.r, ty(4)); rCtx.stroke();
+    rCtx.fillStyle = '#0f766e';
+    rCtx.font = 'bold 10.5px sans-serif';
+    rCtx.fillText('y = 4 (극솟값)', pad.l + 6, ty(4) - 6);
+    rCtx.restore();
+
+    // Parabola k(t)
+    rCtx.strokeStyle = '#d97706';
+    rCtx.lineWidth = 2.6;
+    rCtx.beginPath();
+    for (let i = 0; i <= 200; i++) {
+      const x = tMin + ((tMax - tMin) * i) / 200;
+      const y = kFn(x, d);
+      if (i === 0) rCtx.moveTo(tx(x), ty(y));
+      else rCtx.lineTo(tx(x), ty(y));
+    }
+    rCtx.stroke();
+
+    // Discontinuity intersections where k(t) = 4
+    if (d === 0) {
+      rCtx.beginPath(); rCtx.arc(tx(3), ty(4), 6, 0, Math.PI * 2); rCtx.fillStyle = '#0f766e'; rCtx.fill();
+      rCtx.strokeStyle = '#fff'; rCtx.lineWidth = 1.5; rCtx.stroke();
+    } else if (d > 0) {
+      const s = Math.sqrt(d);
+      [3 - s, 3 + s].forEach(rt => {
+        rCtx.beginPath(); rCtx.arc(tx(rt), ty(4), 5.5, 0, Math.PI * 2); rCtx.fillStyle = '#b45309'; rCtx.fill();
+        rCtx.strokeStyle = '#fff'; rCtx.lineWidth = 1.5; rCtx.stroke();
+      });
+    }
+
+    // Current t point
+    const kt = kFn(t, d);
+    rCtx.beginPath(); rCtx.arc(tx(t), ty(kt), 6, 0, Math.PI * 2); rCtx.fillStyle = '#7c3aed'; rCtx.fill();
+    rCtx.strokeStyle = '#fff'; rCtx.lineWidth = 1.8; rCtx.stroke();
+
+    // Ticks
+    rCtx.fillStyle = '#475569';
+    rCtx.font = '10.5px sans-serif';
+    rCtx.textAlign = 'center';
+    for (let x = 1; x <= 6; x += 1) {
+      rCtx.fillText(String(x), tx(x), H - pad.b + 15);
+    }
+    rCtx.textAlign = 'right';
+    for (let y = -5; y <= 10; y += 5) {
+      rCtx.fillText(String(y), pad.l - 6, ty(y) + 4);
+    }
+    rCtx.textAlign = 'left';
+  }
+
+  function update() {
+    const t = parseFloat(tSlider.value);
+    const d = parseFloat(dSlider.value);
+    const yVal = kFn(t, d);
+    const roots = findRoots(yVal);
+    const maxR = roots[roots.length - 1];
+
+    tVal.textContent = `t = ${t.toFixed(1)}`;
+    dVal.textContent = d === 0 ? `Δ = 0 (접함)` : `Δ = ${d > 0 ? '+' : ''}${d}`;
+    kOut.textContent = yVal.toFixed(2);
+    gOut.textContent = maxR !== undefined ? maxR.toFixed(2) : '-';
+    rootCntOut.textContent = `${roots.length}개`;
+
+    gBox.classList.toggle('ok', Math.abs(yVal - 4) < 1e-6);
+
+    discBox.classList.remove('ok', 'warn');
+    if (d === 0) {
+      discOut.textContent = '1개 (t = 3)';
+      discBox.classList.add('ok');
+    } else if (d > 0) {
+      const s = Math.sqrt(d);
+      discOut.textContent = `2개 (t = ${(3 - s).toFixed(2)}, ${(3 + s).toFixed(2)})`;
+      discBox.classList.add('warn');
+    } else {
+      discOut.textContent = '0개 (전체 연속)';
+    }
+
+    drawLeft(yVal, roots);
+    drawRight(t, d);
+  }
+
+  document.getElementById('btnSnap3').addEventListener('click', (e) => {
+    tSlider.value = '3'; dSlider.value = '0';
+    setActive(e.target); update();
+  });
+  document.getElementById('btnNear3').addEventListener('click', (e) => {
+    tSlider.value = '2.8'; dSlider.value = '0';
+    setActive(e.target); update();
+  });
+  document.getElementById('btnTwo').addEventListener('click', (e) => {
+    tSlider.value = '3'; dSlider.value = '4';
+    setActive(e.target); update();
+  });
+  function setActive(el) {
+    document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  tSlider.addEventListener('input', update);
+  dSlider.addEventListener('input', update);
+  update();
+})();
+</script>
+</body>
+</html>
