@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2025_07_g3_math_22</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #3730a3;
+      --accent-soft: #eef2ff;
+      --odd: #2563eb;
+      --odd-soft: #eff6ff;
+      --even: #059669;
+      --even-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --ans: #0f766e;
+      --ans-soft: #f0fdfa;
+      --var: #7c3aed;
+      --var-soft: #f5f3ff;
+      --radius: 16px;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 56px;
+      font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+    }
+    .meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .badge.primary { background: var(--accent-soft); color: var(--accent); }
+    .badge.slate { background: #f1f5f9; color: #334155; }
+    .badge.even { background: var(--even-soft); color: var(--even); }
+    h1 {
+      margin: 4px 0 12px;
+      font-size: 24px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .meta-item {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    .meta-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .source-links a {
+      font-size: 12.5px;
+      color: var(--accent);
+      text-decoration: none;
+      background: var(--accent-soft);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .source-links a:hover { text-decoration: underline; }
+
+    .section-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .problem-box {
+      background: #fbfcff;
+      border: 1.5px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+    .cond-box {
+      margin-top: 12px;
+      padding: 14px 18px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 15.5px;
+    }
+    .cond-line { margin: 8px 0; }
+    .cond-tag {
+      display: inline-block;
+      min-width: 34px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    details.acc {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    details.acc summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 17px 22px;
+      font-weight: 700;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+    details.acc summary::-webkit-details-marker { display: none; }
+    details.acc summary:hover { background: #f8fafc; }
+    .sum-left { display: flex; align-items: center; gap: 10px; }
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 800;
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .chev {
+      font-size: 13px;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+    details.acc[open] .chev { transform: rotate(180deg); }
+    .acc-body {
+      padding: 4px 22px 20px;
+      border-top: 1px solid var(--line);
+      font-size: 14.8px;
+    }
+
+    .clue-box {
+      margin-top: 12px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 15px;
+      font-size: 15px;
+    }
+    .step-card {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fcfdff;
+    }
+    .step-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+    .concept-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--odd-soft);
+      color: var(--odd);
+    }
+    .concept-chip.even { background: var(--even-soft); color: var(--even); }
+    .concept-chip.warn { background: var(--warn-soft); color: var(--warn); }
+
+    table.sol-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13.5px;
+    }
+    table.sol-tbl th, table.sol-tbl td {
+      border: 1px solid var(--line);
+      padding: 7px 8px;
+      text-align: center;
+    }
+    table.sol-tbl th { background: #f1f5f9; font-weight: 700; }
+    .p-even { color: var(--even); font-weight: 700; background: var(--even-soft); }
+    .p-odd { color: var(--odd); }
+
+    .trap-list {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+    .trap-list li { margin-bottom: 10px; }
+    .ans-banner {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--ans-soft);
+      border: 1.5px solid #99f6e4;
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+    .ans-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ans);
+      letter-spacing: -0.02em;
+    }
+    .tip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tip-card {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.8px;
+    }
+
+    .var-item {
+      margin-top: 12px;
+      border: 1px solid #ddd6fe;
+      background: var(--var-soft);
+      border-radius: 11px;
+      padding: 13px 15px;
+      font-size: 14.3px;
+    }
+    .var-title {
+      font-weight: 800;
+      color: var(--var);
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+    .var-hint {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #c4b5fd;
+      color: #3b0764;
+      font-size: 13.5px;
+    }
+
+    /* Interactive Lab */
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .preset-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .preset-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .slider-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .slider-group input[type="range"] { width: 130px; accent-color: var(--accent); }
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .status-chip {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .status-chip.ok { background: var(--even-soft); color: var(--even); }
+    .status-chip.ng { background: #fef2f2; color: #b91c1c; }
+    .status-chip.info { background: #f1f5f9; color: #334155; }
+    .canvas-wrap {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 10px;
+      overflow-x: auto;
+    }
+    svg#seqSvg { display: block; width: 100%; max-width: 790px; height: auto; margin: 0 auto; }
+    .tree-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .toggle-btn {
+      margin-left: auto;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toggle-btn.active { background: var(--odd); border-color: var(--odd); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- ① 상단 출제 정보 카드 -->
+    <section class="card">
+      <div class="meta-top">
+        <span class="badge primary">2025년 7월 시행 · 2025학년도 7월 고3 전국연합학력평가</span>
+        <span class="badge slate">인천광역시교육청 주관</span>
+        <span class="badge even">공통 22번 · 4점</span>
+      </div>
+      <h1>2025학년도 7월 고3 전국연합학력평가 수학 공통 22번 풀이</h1>
+      <p style="margin:0;color:var(--muted);font-size:14.3px;">
+        짝수·홀수 조건으로 분기하는 2계 점화식에서 목표항 $a_6=6$과 짝수 개수 조건을 <strong>역추적</strong>해 모든 $a_1$을 빠짐없이 찾아내는 고난도 추론 문항입니다.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-item">
+          <div class="meta-label">시행일</div>
+          <div>2025년 7월 10일</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">영역 · 문항</div>
+          <div>수학 영역 공통 22번 (단답형)</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">핵심 단원</div>
+          <div>수열의 귀납적 정의 · 경우 나누기</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">정답</div>
+          <div>검증 완료 (하단 아코디언 ⑥ 공개)</div>
+        </div>
+      </div>
+      <div class="source-links">
+        <a href="https://mathdojang.com/problems/179137ef-b4a2-40df-8221-1b943faa5a92" target="_blank" rel="noopener">문제 원문 확인 (수학도장)</a>
+        <a href="https://wdown.ebsi.co.kr/W61001/01exam/20250710/go3/math_main_hsj_MU7BT576_12.pdf" target="_blank" rel="noopener">EBSi 해설지 PDF</a>
+        <a href="https://naltam.com/archive/2025/g3/07" target="_blank" rel="noopener">시행·주관 정보 (인천교육청)</a>
+      </div>
+    </section>
+
+    <!-- ② 출제 문제 -->
+    <section class="card">
+      <div class="section-tag">Problem Statement</div>
+      <div class="problem-box">
+        모든 항이 자연수이고 다음 조건을 만족시키는 모든 수열 $\{a_n\}$에 대하여 $a_6 = 6$이 되도록 하는 모든 $a_1$의 값의 합을 구하시오. <span style="font-size:14px;color:var(--muted);">[4점]</span>
+        <div class="cond-box">
+          <div class="cond-line">
+            <span class="cond-tag">(가)</span> 모든 자연수 $n$에 대하여
+            $$a_{n+2} = \begin{cases} a_{n+1} + a_n & (a_n\text{이 홀수인 경우}) \\ \dfrac{1}{2}a_n & (a_n\text{이 짝수인 경우}) \end{cases}$$
+            이다.
+          </div>
+          <div class="cond-line">
+            <span class="cond-tag">(나)</span> 네 항 $a_2,\; a_3,\; a_4,\; a_5$ 중 짝수인 항의 개수는 $1$이다.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 출발 실마리 -->
+    <details class="acc">
+      <summary>
+        <span class="sum-left"><span class="step-pill">③</span>[출발 실마리] 문제를 여는 첫 개념적 접근</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="acc-body">
+        <div class="clue-box">
+          $a_{n+2}$의 규칙을 결정하는 것은 직전 항 $a_{n+1}$이 아니라 두 칸 앞 항 <strong>$a_n$의 홀짝성</strong>이므로, $a_6 = 6$을 만든 주체인 <strong>$a_4$가 짝수인지 홀수인지</strong>부터 나누어 거꾸로(역추적) 좁혀 간다.
+        </div>
+      </div>
+    </details>
+
+    <!-- ④ 단계별 사용 개념 + 핵심 해설 -->
+    <details class="acc">
+      <summary>
+        <span class="sum-left"><span class="step-pill">④</span>단계별 [사용 개념 + 핵심 해설]</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="acc-body">
+        <div class="step-card">
+          <div class="step-head">
+            <span>1단계: $a_6 = 6$의 생성 경로로 경우 나누기</span>
+            <span class="concept-chip">귀납적 정의의 역추적</span>
+          </div>
+          <p style="margin:0;">
+            조건 (가)에서 $a_6$의 값은 오직 $a_4$의 홀짝성에 의해 결정됩니다. 따라서 전체 경우를 두 갈래로 깔끔하게 나눌 수 있습니다.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span>2단계: Case 1 — $a_4$가 짝수인 경우</span>
+            <span class="concept-chip even">짝수 개수 조건 결합</span>
+          </div>
+          <p style="margin:0 0 8px;">
+            $a_4$가 짝수이면 $a_6 = \dfrac{1}{2}a_4 = 6$에서 $a_4 = 12$입니다.
+            이때 조건 (나)에 의해 네 항 $a_2, a_3, a_4, a_5$ 중 짝수는 $a_4$ 하나뿐이므로 <strong>$a_2, a_3, a_5$는 모두 홀수</strong>여야 합니다.
+          </p>
+          <p style="margin:0 0 8px;">
+            이제 $a_2$가 홀수이므로 $a_4 = a_3 + a_2 = 12$입니다. 두 자연수 $a_2, a_3$가 모두 홀수이고 합이 $12$이므로 가능한 순서쌍은
+            $$(a_2, a_3) \in \{(11,1),\,(9,3),\,(7,5),\,(5,7),\,(3,9),\,(1,11)\}$$
+            의 $6$가지입니다. (참고로 이때 $a_5 = a_4 + a_3 = 12 + a_3$은 짝수+홀수=홀수이므로 조건 (나)를 자동으로 만족합니다.)
+          </p>
+          <p style="margin:0;">
+            마지막으로 $a_1$을 찾습니다. 만약 $a_1$이 홀수라면 $a_3 = a_2 + a_1$이 홀수+홀수=짝수가 되어 $a_3$이 홀수라는 사실에 모순입니다.
+            따라서 <strong>$a_1$은 반드시 짝수</strong>이고 $a_3 = \dfrac{1}{2}a_1$, 즉 $a_1 = 2a_3$입니다.
+          </p>
+          <table class="sol-tbl">
+            <thead>
+              <tr><th>$a_1$</th><th>$a_2$</th><th>$a_3$</th><th>$a_4$</th><th>$a_5$</th><th>$a_6$</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>2</strong></td><td class="p-odd">11</td><td class="p-odd">1</td><td class="p-even">12</td><td class="p-odd">13</td><td>6</td></tr>
+              <tr><td><strong>6</strong></td><td class="p-odd">9</td><td class="p-odd">3</td><td class="p-even">12</td><td class="p-odd">15</td><td>6</td></tr>
+              <tr><td><strong>10</strong></td><td class="p-odd">7</td><td class="p-odd">5</td><td class="p-even">12</td><td class="p-odd">17</td><td>6</td></tr>
+              <tr><td><strong>14</strong></td><td class="p-odd">5</td><td class="p-odd">7</td><td class="p-even">12</td><td class="p-odd">19</td><td>6</td></tr>
+              <tr><td><strong>18</strong></td><td class="p-odd">3</td><td class="p-odd">9</td><td class="p-even">12</td><td class="p-odd">21</td><td>6</td></tr>
+              <tr><td><strong>22</strong></td><td class="p-odd">1</td><td class="p-odd">11</td><td class="p-even">12</td><td class="p-odd">23</td><td>6</td></tr>
+            </tbody>
+          </table>
+          <p style="margin:8px 0 0;font-size:14px;color:var(--muted);">
+            → Case 1에서 가능한 $a_1$의 값: $2, 6, 10, 14, 18, 22$ (합: $72$)
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span>3단계: Case 2 — $a_4$가 홀수인 경우</span>
+            <span class="concept-chip warn">부정·자연수 조건 소거</span>
+          </div>
+          <p style="margin:0 0 8px;">
+            $a_4$가 홀수이면 $a_6 = a_5 + a_4 = 6$입니다. 홀수에 더해 짝수 $6$이 되려면 $a_5$도 홀수여야 하므로 가능한 순서쌍은
+            $$(a_4, a_5) \in \{(1, 5),\,(3, 3),\,(5, 1)\}$$
+            의 $3$가지입니다. 이때 조건 (나)에 의해 <strong>$a_2$와 $a_3$ 중 정확히 하나만 짝수</strong>여야 합니다.
+          </p>
+          <p style="margin:0 0 6px;">
+            <strong>① $a_2$ 짝수, $a_3$ 홀수:</strong>
+            $a_4 = \dfrac{1}{2}a_2 \Rightarrow a_2 = 2a_4$이고, $a_5 = a_4 + a_3 \Rightarrow a_3 = a_5 - a_4$입니다.
+            세 순서쌍을 대입하면 $a_3$이 차례로 $4$(짝수, 모순), $0$(자연수 아님), $-4$(자연수 아님)가 되어 <strong>가능한 해가 없습니다</strong>.
+          </p>
+          <p style="margin:0 0 8px;">
+            <strong>② $a_2$ 홀수, $a_3$ 짝수:</strong>
+            $a_5 = \dfrac{1}{2}a_3 \Rightarrow a_3 = 2a_5$이고, $a_4 = a_3 + a_2 \Rightarrow a_2 = a_4 - 2a_5$입니다.
+            $(1,5) \Rightarrow a_2 = -9$, $(3,3) \Rightarrow a_2 = -3$은 자연수가 아니며, <strong>$(a_4, a_5) = (5, 1)$일 때만 $a_3 = 2,\; a_2 = 3$</strong>이 됩니다.
+          </p>
+          <p style="margin:0;">
+            이때 $a_1$이 홀수이면 $a_3 = a_2 + a_1 = 3 + a_1 = 2 \Rightarrow a_1 = -1$로 모순이고,
+            <strong>$a_1$이 짝수</strong>이면 $a_3 = \dfrac{1}{2}a_1 = 2 \Rightarrow a_1 = 4$가 성립합니다.
+          </p>
+          <table class="sol-tbl">
+            <thead>
+              <tr><th>$a_1$</th><th>$a_2$</th><th>$a_3$</th><th>$a_4$</th><th>$a_5$</th><th>$a_6$</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>4</strong></td><td class="p-odd">3</td><td class="p-even">2</td><td class="p-odd">5</td><td class="p-odd">1</td><td>6</td></tr>
+            </tbody>
+          </table>
+          <p style="margin:8px 0 0;font-size:14px;color:var(--muted);">
+            → Case 2에서 가능한 $a_1$의 값: $4$ (합: $4$)
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-head">
+            <span>4단계: 합산 및 마무리</span>
+            <span class="concept-chip">중복 확인</span>
+          </div>
+          <p style="margin:0;">
+            두 경우에서 얻은 $a_1$은 서로 겹치지 않으므로 모든 $a_1$의 값의 합은
+            $$(2 + 6 + 10 + 14 + 18 + 22) + 4 = 72 + 4 = 76$$
+            입니다.
+          </p>
+        </div>
+      </div>
+    </details>
+
+    <!-- ⑤ 자주 빠지는 함정 & 오답 포인트 -->
+    <details class="acc">
+      <summary>
+        <span class="sum-left"><span class="step-pill">⑤</span>[자주 빠지는 함정 &amp; 오답 포인트]</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="acc-body">
+        <ul class="trap-list">
+          <li><strong>조건 (나)의 범위를 $a_1$까지 확장하는 실수:</strong> 짝수가 $1$개인 범위는 <strong>$a_2, a_3, a_4, a_5$</strong> 네 항뿐이며, $a_1$은 짝수여도 무방합니다. 실제로 모든 해에서 $a_1$은 짝수입니다!</li>
+          <li><strong>$a_5$의 홀짝성을 놓쳐서 Case 1을 절반만 세는 실수:</strong> Case 1에서 $a_2, a_3$가 모두 홀수일 때 $a_5 = 12 + a_3$은 항상 홀수인지 꼭 확인해야 하며, $(a_2, a_3)$ 순서가 바뀌는 쌍(예: $(11,1)$과 $(1,11)$)을 모두 세어야 합니다.</li>
+          <li><strong>Case 2에서 $(a_4, a_5) = (5, 1)$을 놓쳐 $72$로 답하는 실수:</strong> $a_4$가 홀수일 때 유일하게 살아남는 수열 $(4, 3, 2, 5, 1, 6)$을 빠뜨리면 정답보다 $4$가 부족한 오답($72$)이 나옵니다.</li>
+          <li><strong>$a_n$이 짝수일 때 $a_{n+2} = \dfrac{1}{2}a_n$이므로 $a_n$이 $a_{n+1}$과 무관하다는 점을 간과:</strong> $a_5$를 거꾸로 풀 때 $a_4$가 아니라 $a_3$의 홀짝성을 봐야 합니다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <!-- ⑥ 최종 정답 및 수업·자습 활용 팁 -->
+    <details class="acc">
+      <summary>
+        <span class="sum-left"><span class="step-pill">⑥</span>[최종 정답] 및 수업·자습 활용 팁</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="acc-body">
+        <div class="ans-banner">
+          <div>
+            <div style="font-size:12.5px;color:var(--ans);font-weight:700;">모든 $a_1$의 값: 2, 4, 6, 10, 14, 18, 22</div>
+            <div style="font-size:13.5px;color:var(--muted);">7개의 서로 다른 수열이 존재합니다.</div>
+          </div>
+          <div class="ans-num">정답: 76</div>
+        </div>
+        <div class="tip-grid">
+          <div class="tip-card">
+            <strong>수업 발문 팁</strong><br />
+            “$a_6$을 결정하는 스위치는 $a_5$일까요, $a_4$일까요?”라고 먼저 던지면, 학생들이 자연스럽게 2칸 건너뛰기 구조와 역추적 트리를 떠올립니다.
+          </div>
+          <div class="tip-card">
+            <strong>자습·검산 루틴</strong><br />
+            답으로 나온 $a_1$마다 $a_1, a_2$를 정방향으로 다시 대입해 $a_6=6$과 짝수 개수 $1$개가 맞는지 확인하는 습관을 들이면 실전 실수가 크게 줄어듭니다.
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ⑦ 변형·확장 문제 & 문제 변형 경험 (NEW) -->
+    <details class="acc">
+      <summary>
+        <span class="sum-left"><span class="step-pill" style="background:var(--var-soft);color:var(--var);">⑦</span>[변형·확장 문제 &amp; 문제 변형 경험]</span>
+        <span class="chev">▼</span>
+      </summary>
+      <div class="acc-body">
+        <div class="var-item">
+          <div class="var-title">변형 1 (숫자 변경) — 목표항을 $a_6 = 8$로 바꾸면?</div>
+          조건 (가), (나)는 그대로 두고 $a_6 = 8$이 되도록 하는 모든 자연수 $a_1$의 값의 합을 구해 보자.
+          <div class="var-hint">
+            <strong>힌트·정답 방향:</strong> $a_4 = 16$일 때 $a_3 \in \{1, 3, \dots, 15\}$에서 $a_1 = 2a_3$ 합은 $128$, $a_4$가 홀수일 때 유일한 해 $(4, 5, 2, 7, 1, 8)$에서 $a_1 = 4$. 총 9개, 합은 <strong>$132$</strong>! (일반화: $a_6 = 2k$ ($k \ge 2$)이면 합은 $8k^2 + 4$가 될까요? 직접 확인해 보세요!)
+          </div>
+        </div>
+
+        <div class="var-item">
+          <div class="var-title">변형 2 (조건 변경) — 짝수 개수를 ‘1개’에서 ‘2개’로 바꾸면?</div>
+          조건 (나)를 “네 항 $a_2, a_3, a_4, a_5$ 중 짝수인 항의 개수는 $2$이다”로 바꾸고 $a_6 = 6$을 유지하면 모든 $a_1$의 값의 합을 구할 수 있을까?
+          <div class="var-hint">
+            <strong>힌트·정답 방향:</strong> <strong>구할 수 없습니다(해가 무한히 많음).</strong> $a_2 = 24,\; a_4 = 12$로 두면 $a_3$이 어떤 홀수든 $a_5 = 12 + a_3$도 홀수가 되어 $(a_1,\, 24,\, a_3,\, 12,\, 12+a_3,\, 6)$ 형태가 끝없이 만들어집니다. 출제자가 왜 ‘$1$개’ 조건을 걸었는지 체감해 보세요!
+          </div>
+        </div>
+
+        <div class="var-item">
+          <div class="var-title">학생 문제 변형 가이드 (직접 만들어 보기)</div>
+          아래 질문 중 하나를 골라 나만의 변형 문항 1개를 만들고, 짝과 해를 교환해 검산해 보세요.
+          <div class="var-hint">
+            ① <strong>구간 이동:</strong> 조건 (나)의 네 항을 $a_1, a_2, a_3, a_4$로 한 칸 당기면 어떤 $a_1$이 탈락할까?<br />
+            ② <strong>목표항 홀수화:</strong> $a_6 = 5$나 $a_6 = 7$처럼 홀수로 바꾸면 Case 1($a_4$ 짝수)과 Case 2($a_4$ 홀수) 중 어느 쪽이 더 쉬워질까?
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- ⑧ 인터랙티브 그래프·도형 탐색실 (반드시 가장 마지막) -->
+    <section class="card">
+      <div class="section-tag">Interactive Sequence Lab</div>
+      <h2 style="margin:0 0 6px;font-size:18px;">인터랙티브 수열 흐름·홀짝 분기 탐색실</h2>
+      <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">
+        정답을 만든 7개의 수열을 클릭하거나 $a_1, a_2$ 슬라이더를 직접 움직여, $a_n$의 홀짝성(파란 화살표: 홀수 덧셈 / 초록 화살표: 짝수 반감)에 따라 $a_6$이 어떻게 생성되는지 복기해 보세요.
+      </p>
+
+      <div class="preset-row" id="presetRow"></div>
+
+      <div class="lab-controls">
+        <label class="slider-group">
+          <span>$a_1 =$ <strong id="a1Val">4</strong></span>
+          <input type="range" id="a1Slider" min="1" max="30" value="4" />
+        </label>
+        <label class="slider-group">
+          <span>$a_2 =$ <strong id="a2Val">3</strong></span>
+          <input type="range" id="a2Slider" min="1" max="30" value="3" />
+        </label>
+        <button type="button" class="toggle-btn" id="btnRuleToggle">화살표 규칙 보기</button>
+      </div>
+
+      <div class="canvas-wrap">
+        <svg id="seqSvg" viewBox="0 0 790 250" aria-label="수열 흐름 시각화"></svg>
+      </div>
+
+      <div class="status-bar" id="statusBar"></div>
+      <div class="tree-note">
+        * <span style="color:var(--odd);font-weight:700;">파란 노드/실선</span>: 홀수 ($a_{n+2} = a_{n+1} + a_n$) &nbsp;|&nbsp;
+        <span style="color:var(--even);font-weight:700;">초록 노드/점선</span>: 짝수 ($a_{n+2} = \frac{1}{2}a_n$) &nbsp;|&nbsp;
+        점선 테두리 박스: 조건 (나) 검사 구간 ($a_2 \sim a_5$)
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const presets = [
+      { label: "a₁=2 (Case 1)", a1: 2, a2: 11 },
+      { label: "a₁=4 (Case 2)", a1: 4, a2: 3 },
+      { label: "a₁=6", a1: 6, a2: 9 },
+      { label: "a₁=10", a1: 10, a2: 7 },
+      { label: "a₁=14", a1: 14, a2: 5 },
+      { label: "a₁=18", a1: 18, a2: 3 },
+      { label: "a₁=22", a1: 22, a2: 1 }
+    ];
+
+    const presetRow = document.getElementById("presetRow");
+    const a1Slider = document.getElementById("a1Slider");
+    const a2Slider = document.getElementById("a2Slider");
+    const a1Val = document.getElementById("a1Val");
+    const a2Val = document.getElementById("a2Val");
+    const svg = document.getElementById("seqSvg");
+    const statusBar = document.getElementById("statusBar");
+    const btnRuleToggle = document.getElementById("btnRuleToggle");
+
+    let showRuleLabels = true;
+    btnRuleToggle.classList.add("active");
+    btnRuleToggle.textContent = "화살표 규칙 숨기기";
+
+    presets.forEach((p) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "preset-btn";
+      btn.textContent = p.label;
+      btn.addEventListener("click", () => {
+        a1Slider.value = p.a1;
+        a2Slider.value = p.a2;
+        render();
+      });
+      presetRow.appendChild(btn);
+    });
+
+    btnRuleToggle.addEventListener("click", () => {
+      showRuleLabels = !showRuleLabels;
+      btnRuleToggle.classList.toggle("active", showRuleLabels);
+      btnRuleToggle.textContent = showRuleLabels ? "화살표 규칙 숨기기" : "화살표 규칙 보기";
+      render();
+    });
+
+    a1Slider.addEventListener("input", render);
+    a2Slider.addEventListener("input", render);
+
+    function computeSeq(a1, a2) {
+      const seq = [a1, a2];
+      const rules = [];
+      for (let n = 0; n < 4; n++) {
+        const an = seq[n];
+        const an1 = seq[n + 1];
+        if (an % 2 === 1) {
+          seq.push(an1 + an);
+          rules.push({ from: n, via: n + 1, to: n + 2, type: "odd", text: `${an1}+${an}` });
+        } else {
+          seq.push(an / 2);
+          rules.push({ from: n, via: null, to: n + 2, type: "even", text: `${an}÷2` });
+        }
+      }
+      return { seq, rules };
+    }
+
+    function el(tag, attrs = {}, text = null) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      if (text !== null) node.textContent = text;
+      return node;
+    }
+
+    function render() {
+      const a1 = Number(a1Slider.value);
+      const a2 = Number(a2Slider.value);
+      a1Val.textContent = a1;
+      a2Val.textContent = a2;
+
+      Array.from(presetRow.children).forEach((btn, idx) => {
+        btn.classList.toggle("active", presets[idx].a1 === a1 && presets[idx].a2 === a2);
+      });
+
+      const { seq, rules } = computeSeq(a1, a2);
+      const evensInMid = seq.slice(1, 5).filter((x) => x % 2 === 0).length;
+      const isA6Six = seq[5] === 6;
+      const isValid = isA6Six && evensInMid === 1;
+
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+      // Defs for arrow markers
+      const defs = el("defs");
+      const mOdd = el("marker", { id: "arrOdd", viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse" });
+      mOdd.appendChild(el("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: "#2563eb" }));
+      const mEven = el("marker", { id: "arrEven", viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "6", markerHeight: "6", orient: "auto-start-reverse" });
+      mEven.appendChild(el("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: "#059669" }));
+      defs.appendChild(mOdd);
+      defs.appendChild(mEven);
+      svg.appendChild(defs);
+
+      const xs = [75, 203, 331, 459, 587, 715];
+      const cy = 128;
+
+      // Dashed frame for condition (나): a2..a5
+      svg.appendChild(el("rect", {
+        x: xs[1] - 46, y: 66, width: (xs[4] - xs[1]) + 92, height: 122,
+        rx: 14, fill: "#f8fafc", stroke: evensInMid === 1 ? "#059669" : "#cbd5e1",
+        "stroke-width": 1.6, "stroke-dasharray": "6 5"
+      }));
+      svg.appendChild(el("text", {
+        x: (xs[1] + xs[4]) / 2, y: 178, "text-anchor": "middle",
+        fill: evensInMid === 1 ? "#047857" : "#64748b", "font-size": 11.5, "font-weight": 700
+      }, `조건 (나) 구간: 짝수 ${evensInMid}개`));
+
+      // Curved arcs for n -> n+2
+      rules.forEach((r, idx) => {
+        const x1 = xs[r.from];
+        const x2 = xs[r.to];
+        const midX = (x1 + x2) / 2;
+        const up = idx % 2 === 0;
+        const startY = up ? cy - 28 : cy + 28;
+        const endY = up ? cy - 28 : cy + 28;
+        const ctrlY = up ? cy - 86 : cy + 88;
+        const color = r.type === "odd" ? "#2563eb" : "#059669";
+
+        svg.appendChild(el("path", {
+          d: `M ${x1} ${startY} Q ${midX} ${ctrlY} ${x2} ${endY}`,
+          fill: "none", stroke: color, "stroke-width": 2.2,
+          "stroke-dasharray": r.type === "even" ? "5 4" : "none",
+          "marker-end": r.type === "odd" ? "url(#arrOdd)" : "url(#arrEven)"
+        }));
+
+        if (showRuleLabels) {
+          const ly = up ? cy - 66 : cy + 72;
+          svg.appendChild(el("rect", {
+            x: midX - 28, y: ly - 11, width: 56, height: 19, rx: 6,
+            fill: "#ffffff", stroke: color, "stroke-width": 1
+          }));
+          svg.appendChild(el("text", {
+            x: midX, y: ly + 2.5, "text-anchor": "middle",
+            fill: color, "font-size": 10.5, "font-weight": 700
+          }, r.text));
+        }
+      });
+
+      // Nodes a1..a6
+      seq.forEach((val, i) => {
+        const x = xs[i];
+        const isEven = val % 2 === 0;
+        const stroke = i === 5 ? (isA6Six ? "#0f766e" : "#b91c1c") : (isEven ? "#059669" : "#2563eb");
+        const fill = i === 5 ? (isA6Six ? "#f0fdfa" : "#fef2f2") : (isEven ? "#ecfdf5" : "#eff6ff");
+
+        svg.appendChild(el("circle", {
+          cx: x, cy: cy, r: 28, fill, stroke, "stroke-width": i === 5 ? 3 : 2.2
+        }));
+        svg.appendChild(el("text", {
+          x, y: cy - 34, "text-anchor": "middle", fill: "#475569",
+          "font-size": 11.5, "font-weight": 700
+        }, `a${i + 1}`));
+        svg.appendChild(el("text", {
+          x, y: cy + 5, "text-anchor": "middle", fill: "#0f172a",
+          "font-size": val >= 100 ? 13 : 16, "font-weight": 800
+        }, String(val)));
+        svg.appendChild(el("text", {
+          x, y: cy + 20, "text-anchor": "middle", fill: stroke,
+          "font-size": 9.5, "font-weight": 700
+        }, isEven ? "짝" : "홀"));
+      });
+
+      // Status chips
+      statusBar.innerHTML = "";
+      const c1 = document.createElement("span");
+      c1.className = "status-chip info";
+      c1.textContent = `수열: (${seq.join(", ")})`;
+      statusBar.appendChild(c1);
+
+      const c2 = document.createElement("span");
+      c2.className = `status-chip ${isA6Six ? "ok" : "ng"}`;
+      c2.textContent = isA6Six ? "a₆ = 6 만족" : `a₆ = ${seq[5]} (목표: 6)`;
+      statusBar.appendChild(c2);
+
+      const c3 = document.createElement("span");
+      c3.className = `status-chip ${evensInMid === 1 ? "ok" : "ng"}`;
+      c3.textContent = evensInMid === 1 ? "짝수 1개 만족" : `짝수 ${evensInMid}개 (목표: 1개)`;
+      statusBar.appendChild(c3);
+
+      const c4 = document.createElement("span");
+      c4.className = `status-chip ${isValid ? "ok" : "ng"}`;
+      c4.textContent = isValid ? "정답 후보 ✓" : "조건 불만족";
+      statusBar.appendChild(c4);
+    }
+
+    render();
+  </script>
+</body>
+</html>
